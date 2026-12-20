@@ -68,7 +68,15 @@ main[data-step="2"] .tree-lights,main[data-step="3"] .tree-lights{animation:tree
 @media(max-width:520px){.actor .front-body{height:112px;max-height:none}.xiaohei-cut .front-body{height:93px;max-height:none}.elsa-cut .frost-frame{height:120px;max-height:none}.tree-side .cut-fg{height:98px;max-height:none}}
 @media(prefers-reduced-motion:reduce){.actor,.actor *{animation:none!important}.wand-flake{opacity:1}}
 
-body{background:radial-gradient(ellipse at 50% 43%,#693d5480,transparent 49%),radial-gradient(ellipse at 9% 91%,#68425b70,transparent 51%),radial-gradient(ellipse at 88% 9%,#41496479,transparent 52%),#23172f}
+
+body{
+  background:radial-gradient(ellipse at 50% 57%,#2650646b,transparent 52%),
+  radial-gradient(ellipse at 12% 96%,#17465c9c,transparent 59%),
+  radial-gradient(ellipse at 84% 0%,#163a6ca8,transparent 55%),
+  linear-gradient(155deg,#081c3c 0%,#0b213e 42%,#0b303d 100%);
+}
+.sub{color:#d4e4eb}.actor figcaption{color:#ecedf4}.credits{color:#adc6d4}
+
 .elsa-cut .frost-frame{mask-image:none;filter:drop-shadow(0 5px 9px #11091ca3);height:clamp(112px,20vw,216px)}
 .wuxian-cut::before,.xiaohei-cut::before,.elsa-cut::before{content:"";position:absolute;z-index:-1;bottom:13px;left:50%;width:62%;height:8px;border-radius:50%;transform:translateX(-50%);background:#221728;filter:blur(4px)}
 .art{filter:drop-shadow(0 0 13px #f8a28c38)}
@@ -146,27 +154,37 @@ main[data-step="2"] .elsa-cut,main[data-step="3"] .elsa-cut{animation:soft-greet
  const ctx=canvas.getContext('2d');if(!ctx)return;
  const w=innerWidth,h=innerHeight,scale=Math.min(w,h),d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);const bursts=[];
  const burst=(x,y,delay,color,kind)=>{
-  const dots=[], radius=scale*(kind==='final'?.23:.14);
+  const dots=[], radius=scale*(kind==='final'?.24:kind==='heart'?.17:kind==='peony'?.125:.17);
   function ring(cx,cy,rx,ry,n){for(let i=0;i<n;i++){const a=i/n*6.283;dots.push([cx+Math.cos(a)*rx,cy+Math.sin(a)*ry])}}
   if(kind==='paw'){ring(0,.22,.38,.30,52);[-.49,-.17,.17,.49].forEach((a,i)=>ring(a,i===0||i===3?-.21:-.43,.11,.15,18))}
   else if(kind==='snow'){for(let j=0;j<6;j++){const a=j*Math.PI/3;for(let t=1;t<=12;t++){const r=t/13;dots.push([Math.cos(a)*r,Math.sin(a)*r])}for(const r of [.42,.66])for(const p of [-1,1])for(let k=1;k<=4;k++){const c=k*.048;dots.push([Math.cos(a)*r+Math.cos(a+p*.88)*c,Math.sin(a)*r+Math.sin(a+p*.88)*c])}}}
+  else if(kind==='heart'){for(let j=0;j<94;j++){const a=j/94*Math.PI*2;const x=Math.pow(Math.sin(a),3),y=-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))/17;dots.push([x,y]);if(j%3===0)dots.push([x*.69,y*.69])}}
+  else if(kind==='peony'){ring(0,0,1,1,64);ring(0,0,.64,.64,40);ring(0,0,.26,.26,20)}
   else {ring(0,0,1,1,104);ring(0,0,.73,.73,84);ring(0,0,.32,.32,51)}
   bursts.push({x:x*w,y:y*h,delay,dots,color,radius,kind})
  };
- burst(.29,.34,440,'#ffd497','paw');burst(.72,.34,890,'#acecff','snow');burst(.51,.24,1420,'#ffc4de','final');
+ // Three waves and a gold finale, in the upper sky above the cake.
+ const show=[
+  [.22,.35,240,'#ffd497','paw'],[.76,.32,500,'#acecff','snow'],[.49,.22,800,'#ffc4de','heart'],
+  [.17,.26,1700,'#8cdefb','peony'],[.83,.42,1940,'#ffc98f','peony'],[.58,.33,2240,'#ffe1ea','peony'],[.34,.26,2470,'#b8f4dc','peony'],
+  [.24,.43,3260,'#e4beff','peony'],[.77,.29,3490,'#ffbad6','heart'],[.50,.17,3750,'#b8eaff','snow'],
+  [.81,.39,4410,'#b4f0dc','peony'],[.47,.27,4680,'#ffe2a1','final']
+ ];
+ for(const args of show)burst(...args);
+ const end=show[show.length-1][2]+2300;
  const origin=performance.now();
  function draw(ms){const t=ms-origin;ctx.clearRect(0,0,w,h);
  for(const b of bursts){const a=t-b.delay;if(a<0||a>2300)continue;const p=Math.min(a/820,1),e=1-Math.pow(1-p,3),fade=Math.max(0,1-Math.max(0,a-620)/1680);
  if(a<220){ctx.globalAlpha=1-a/220;ctx.fillStyle='#ffeed6';ctx.beginPath();ctx.arc(b.x,b.y,4+a*.028,0,Math.PI*2);ctx.fill()}
  ctx.fillStyle=b.color;ctx.strokeStyle=b.color;
  b.dots.forEach(([x,y],i)=>{const yy=b.y+y*b.radius*e+Math.pow(a/1200,2)*10,xx=b.x+x*b.radius*e;ctx.globalAlpha=fade*(.55+.45*Math.sin(i*3.71+a*.02)**2);ctx.beginPath();ctx.arc(xx,yy,1.1+(i%4)*.27,0,Math.PI*2);ctx.fill();if(i%3===0){ctx.globalAlpha=fade*.28;ctx.beginPath();ctx.moveTo(xx,yy);ctx.lineTo(xx-x*5,yy-y*5-3);ctx.stroke()}});
- }ctx.globalAlpha=1;if(t<3750)frame=requestAnimationFrame(draw);else{ctx.clearRect(0,0,w,h);frame=0}}
+ }ctx.globalAlpha=1;if(t<end)frame=requestAnimationFrame(draw);else{ctx.clearRect(0,0,w,h);frame=0}}
  if(!reduce.matches)frame=requestAnimationFrame(draw)
  }
  go.addEventListener('click',()=>{
   if(step===0){step=1;lines('罗小黑',line1);say(line1,1.17);go.textContent='看看艾莎的礼物'}
   else if(step===1){step=2;lines('艾莎',line2);say(line2,.99);go.textContent='许好愿了 · 吹蜡烛'}
-  else if(step===2){step=3;engine?.cancel();art.classList.add('blown');dlg.replaceChildren();go.hidden=true;fireworks();timer=setTimeout(()=>{note.hidden=false;say('祝暖暖十三岁生日快乐！愿你新的一岁，有喜欢做的事，有一起大笑的朋友。',.99);note.focus({preventScroll:true});note.scrollIntoView({block:'nearest',behavior:reduce.matches?'instant':'smooth'})},reduce.matches?0:3450)}
+  else if(step===2){step=3;engine?.cancel();art.classList.add('blown');dlg.replaceChildren();go.hidden=true;fireworks();timer=setTimeout(()=>{note.hidden=false;say('祝暖暖十三岁生日快乐！愿你新的一岁，有喜欢做的事，有一起大笑的朋友。',.99);note.focus({preventScroll:true});note.scrollIntoView({block:'nearest',behavior:reduce.matches?'instant':'smooth'})},reduce.matches?0:5550)}
   m.dataset.step=String(step)
  });
  q('#again').addEventListener('click',()=>{cancelAnimationFrame(frame);clearTimeout(timer);engine?.cancel();canvas.width=0;step=0;m.dataset.step='0';art.classList.remove('blown');note.hidden=true;dlg.replaceChildren();go.textContent='打开星空礼物';go.hidden=false;go.focus({preventScroll:true})})
