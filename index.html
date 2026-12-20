@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="驻车之后，点亮大桥，在海面放一场烟花。"><meta name="color-scheme" content="dark"><meta name="scene-version" content="3"><title>美丽的夜空</title>
+<style>
+:root{color-scheme:dark;--ink:#f3f0e6;--muted:#9aafbe;--gold:#f6d795;--accent:#f6d795}*{box-sizing:border-box}body{margin:0;background:#071017;color:var(--ink);font:16px system-ui,"PingFang SC","Microsoft YaHei",sans-serif}button,input{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.shell{width:min(100%,1600px);margin:auto;padding:18px 24px}.top,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.top{margin-bottom:14px}.brand{font-size:14px;letter-spacing:.16em;display:flex;align-items:center;gap:10px}.dot{width:8px;height:8px;border-radius:50%;background:#82d9b7;box-shadow:0 0 14px #68cfab}.park{border:1px solid #2c4c48;border-radius:20px;color:#a9d6c8;padding:6px 11px;font-size:12px}.scene{position:relative;height:clamp(300px,calc(100dvh - 190px),760px);min-height:290px;overflow:hidden;isolation:isolate;border:1px solid #304250;border-radius:24px;background:#0c2333;box-shadow:0 22px 60px #0007}.scene>svg,.scene>canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.scene>svg{object-fit:cover}.scene>canvas{z-index:2}.playing .copy{opacity:.12;transition:opacity 450ms}.playing .greeting{opacity:0}.copy{position:absolute;z-index:3;left:clamp(19px,5%,80px);top:13%;pointer-events:none}.eyebrow{margin:0 0 12px;font-size:12px;letter-spacing:.22em;color:#e7ce92}.copy h1{font-size:clamp(42px,7.4vw,106px);font-weight:600;line-height:1;letter-spacing:.06em;margin:0 0 16px;text-shadow:0 4px 32px #0009}.copy p:last-child{margin:0;color:#bbd0db;letter-spacing:.03em;font-size:clamp(13px,2vw,20px)}.legend{position:absolute;right:4%;bottom:7%;font-size:11px;letter-spacing:.18em;color:#a2c1ca;z-index:3;pointer-events:none}.scene-hit{position:absolute;inset:0;background:transparent;border:0;z-index:4}.scene-hit:focus-visible{outline-offset:-5px}.greeting{position:absolute;left:5%;right:5%;top:51%;z-index:3;text-align:center;pointer-events:none;opacity:0;transform:translateY(10px);transition:opacity 600ms,transform 600ms;letter-spacing:.08em;color:#fff0be;font-size:clamp(23px,5.5vw,74px);font-weight:700;text-shadow:0 2px 12px #031422,0 0 30px #eb985ead;overflow-wrap:anywhere}.greeting small{display:block;margin-top:12px;font-size:13px;letter-spacing:.25em}.show-greeting .greeting{opacity:1;transform:none}.show-greeting .copy{opacity:.22;transition:opacity .4s}.bar{margin-top:14px}.actions,.utilities{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.action,.quiet{min-height:45px;border-radius:13px;padding:9px 16px;border:1px solid #365263;background:#142833}.action.main{background:var(--gold);color:#19212a;font-weight:700;border-color:var(--gold)}.action:active,.quiet:active{transform:translateY(1px)}.quiet{color:#bccdd6;background:transparent;font-size:13px}.status-line{font-size:12px;color:var(--muted);margin:10px 0 0}.editor{padding:14px;margin-top:12px;background:#102431;border-radius:12px;border:1px solid #345263}.editor label{display:block;color:#ccd9df;margin-bottom:6px}.editor input{background:#06131e;color:white;border:1px solid #54717d;border-radius:8px;padding:10px;min-height:44px;width:min(100%,390px);margin-bottom:8px}.colors{display:flex;gap:8px;flex-wrap:wrap}.colors button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}[hidden]{display:none!important}
+@media(max-width:600px){.shell{padding:12px}.scene{height:52dvh;min-height:310px;border-radius:18px}.copy{top:14%}.legend{font-size:9px;bottom:5%}.bar{gap:8px}.action,.quiet{padding-inline:12px}.copy h1{font-size:clamp(40px,12vw,64px)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main class="shell"><header class="top"><div class="brand"><span class="dot"></span> 美丽的夜空</div><span class="park">仅限安全驻车后体验</span></header>
+<section class="scene" id="scene" aria-label="珠海海面与跨海大桥插画">
+<svg viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#071323"/><stop offset=".69" stop-color="#103347"/><stop offset="1" stop-color="#715b60"/></linearGradient>
+<linearGradient id="water" x2="0" y2="1"><stop stop-color="#254957"/><stop offset=".38" stop-color="#102f3c"/><stop offset="1" stop-color="#06131e"/></linearGradient><radialGradient id="halo"><stop stop-color="#ffd9a3" stop-opacity=".5"/><stop offset="1" stop-color="#ffd9a3" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1200" height="440" fill="url(#sky)"/><ellipse cx="915" cy="204" rx="188" ry="168" fill="url(#halo)" opacity=".37"/><circle cx="918" cy="159" r="41" fill="#f7deb0"/><circle cx="931" cy="149" r="40" fill="#263a49" opacity=".57"/>
+<g id="stars"></g>
+<path d="M0 404L80 377 141 381 218 346 301 361 361 346 448 385 504 375 570 395 630 376 709 381 785 354 808 362 886 373 929 367 991 380 1058 345 1134 361 1200 350V443H0Z" fill="#183342"/>
+<path d="M0 427L104 400 158 405 240 379 306 392 388 388 473 418 585 394 645 409 715 407 785 420 867 405 946 412 995 383 1034 390 1109 377 1200 393V450H0Z" fill="#102831"/>
+<rect y="423" width="1200" height="217" fill="url(#water)"/><g id="waves"></g>
+<path d="M0 534Q93 523 171 551L240 640H0Z M1200 550Q1124 548 1055 589L992 640H1200Z" fill="#06131b"/>
+<g id="piers" fill="#13272d" stroke="#66909a" stroke-width="1" stroke-opacity=".45"></g>
+<path d="M-24 398Q293 420 583 376T1224 328" fill="none" stroke="#081b22" stroke-width="15"/><path d="M-24 395Q293 417 583 373T1224 325" fill="none" stroke="#779aa3" stroke-width="4"/>
+<g stroke="#96b3b8" fill="none" stroke-width="4"><path d="M542 404l11-118 12 2 9 113m-24-92 20 0M838 377l11-116 13 1 9 112m-23-90 19 0"/></g><g stroke="#a7c5c6" opacity=".65" stroke-width="1.15"><path d="M559 292L456 389m103-97-68 93m68-93 94 69m-94-69 58 75m238-103-106 86m106-86-67 80m67-80 100 70m-100-70 63 73"/></g>
+<g id="bulbs"></g>
+<g stroke="#7ba4aa" opacity=".45" fill="none"><path d="M122 555q60-8 131 0m486-18 179-4m-384 40 118 2m245 20 92-4"/></g>
+</svg>
+<canvas id="spark" aria-hidden="true"></canvas><div class="copy"><p class="eyebrow">ZHUHAI · AFTER DARK</p><h1>美丽的夜空</h1><p>停好车，借一片海给今晚。</p></div><div class="greeting"><span id="message">2027 新年快乐</span><small>从珠海，送往你在的地方</small></div><div class="legend">珠海海岸 · 原创插画</div><button id="scene-hit" class="scene-hit" type="button" aria-label="依次点亮大桥和放烟花"></button>
+</section><div class="bar"><div class="actions"><button id="bridge" class="action main">点亮大桥</button><button id="fire" class="action">海上烟花</button></div><div class="utilities"><button id="personal" class="quiet" aria-expanded="false" aria-controls="editor">换祝福</button><button id="full" class="quiet">全屏</button><button id="reset" class="quiet">重来</button></div></div>
+<p id="status" class="status-line" role="status">轻点画面：先点亮大桥，再放烟花。</p>
+<section id="editor" class="editor" hidden><label for="wish">屏幕上的祝福（仅在此页面显示）</label><input id="wish" maxlength="22" value="2027 新年快乐"><div class="colors"><button class="quiet color" data-color="gold" aria-pressed="true">暖金</button><button class="quiet color" data-color="pink" aria-pressed="false">玫瑰</button><button class="quiet color" data-color="blue" aria-pressed="false">冰蓝</button></div></section></main>
+<script>
+(function(){
+var d=document,by=function(x){return d.getElementById(x)},ns='http://www.w3.org/2000/svg',scene=by('scene'),canvas=by('spark'),ctx=canvas.getContext('2d'),lights=[],lit=false,frame=0,timer=0,animationTimer=0,w=1,h=1,dpr=1,particles=[],shots=[],start=0,deadline=0,theme='gold',randSeed=413;
+var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var palettes={gold:['#ffe0a0','#ffd17b','#fff8df','#faac80'],pink:['#ffb8d7','#fff0dc','#f28cba','#d3a3ff'],blue:['#b6efff','#dbe5ff','#80dfff','#aaafff']};
+function rand(){randSeed=(randSeed*1664525+1013904223)>>>0;return randSeed/4294967296}
+function svg(tag,group,attrs){var e=d.createElementNS(ns,tag);Object.keys(attrs).forEach(function(k){e.setAttribute(k,attrs[k])});by(group).appendChild(e);return e}
+for(var i=0;i<130;i++){var x=rand()*1200,y=22+rand()*306,r=rand();svg('circle','stars',{cx:x,cy:y,r:r>.94?1.8:.45+r,fill:r>.65?'#ffe6b8':'#badae9',opacity:.15+rand()*.6})}
+for(i=0;i<110;i++){x=rand()*1200;y=429+rand()*203;var len=4+rand()*((y-423)*.45);svg('path','waves',{d:'M'+x+' '+y+'h'+len,stroke:i%5===0?'#d6ad86':'#71a6af','stroke-width':i%7===0?1.3:.65,opacity:.04+rand()*.22})}
+function bridgeY(x){return 399+12*Math.sin(x/148)-.000045*x*x}
+for(i=0;i<14;i++){x=50+i*84;y=bridgeY(x);svg('path','piers',{d:'M'+(x-3)+' '+y+'h6v'+(452-y)+'h-6Z',opacity:.8})}
+// Sample the same Bézier segments as the visible bridge deck.
+function bez(a,b,c,d,t){var u=1-t;return u*u*u*a+3*u*u*t*b+3*u*t*t*c+t*t*t*d}
+for(i=0;i<68;i++){var q=i/67*2, t=q<1?q:q-1; if(q<1){x=bez(-24,293,486,583,t);y=bez(395,417,388,373,t)}else{x=bez(583,680,1010,1224,t);y=bez(373,358,322,325,t)}
+var e=svg('circle','bulbs',{cx:x,cy:y-5,r:2.1,fill:'#617a7c',opacity:.22});lights.push(e)}
+function status(s){by('status').textContent=s}
+function size(){var b=scene.getBoundingClientRect();w=b.width||1;h=b.height||1;dpr=Math.min(window.devicePixelRatio||1,1.5);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);if(ctx)ctx.setTransform(dpr,0,0,dpr,0,0)}
+function bridge(){lit=true;clearTimeout(animationTimer);by('bridge').textContent='再点亮一次';lights.forEach(function(e){e.setAttribute('fill','#617a7c');e.setAttribute('opacity','.22');e.setAttribute('r','2.1')});var j=0;function step(){for(var k=0;k<(reduced?lights.length:5)&&j<lights.length;k++,j++){lights[j].setAttribute('fill',palettes[theme][0]);lights[j].setAttribute('opacity','1');lights[j].setAttribute('r','2.7')}if(j<lights.length)animationTimer=setTimeout(step,40)}step();status('桥灯亮了。再点一下海面，放烟花。')}
+var flashes=[],lastFrame=0;
+function burst(x,y,r,kind){
+  var cc=theme==='gold'?['#ffdc89','#ff996e','#fff7d6','#fa79b3','#80dafc']:theme==='pink'?['#ffb3da','#fa82d1','#fff4e9','#b79bff','#ffa686']:['#9ff2ff','#5cbcff','#fff7e1','#ad93ff','#ffc1ed'];
+  var groups=kind===2?[[99,.96,.09],[60,.68,.09],[38,.40,.07],[26,.17,.08]]:kind===1?[[104,.89,.20],[49,.53,.14],[27,.24,.1]]:[[120,.96,.14],[59,.67,.17],[43,.43,.15],[26,.16,.15]];
+  flashes.push({x:x,y:y,r:r,age:0,c:cc[0]});
+  groups.forEach(function(group,g){for(var j=0;j<group[0];j++){
+    var a=j/group[0]*Math.PI*2+(rand()-.5)*.13+g*.035, v=r*(group[1]+(rand()-.5)*group[2])/15;
+    var band=Math.floor(((a+6.29)%6.283)/6.283*3);
+    var c=g===0?(kind===1?cc[0]:cc[[0,3,4][band]]):g===1?cc[1]:g===2?cc[4]:cc[2];
+    particles.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,c:c,
+      life:(kind===1?87:60)+rand()*43,age:0,r:.75+rand()*1.28,path:[],delay:g*2+(rand()*3),willow:kind===1,salt:rand()});
+  }});
+  if(particles.length>760)particles.splice(0,particles.length-760);
+}
+function reveal(){by('message').textContent=by('wish').value.trim()||'2027 新年快乐';scene.classList.remove('playing');scene.classList.add('show-greeting');status('烟花结束。可以重放，或换一句祝福。')}
+function fire(){
+  if(!lit)bridge();cancelAnimationFrame(frame);clearTimeout(timer);scene.classList.remove('show-greeting');scene.classList.add('playing');size();particles=[];shots=[];flashes=[];lastFrame=0;
+  status('烟花升空了。');if(!ctx){reveal();return}
+  ctx.clearRect(0,0,w,h);
+  if(reduced){[[.28,.39],[.6,.26],[.78,.43]].forEach(function(p){burst(w*p[0],h*p[1],Math.min(h,w)*.13,2)});particles.forEach(function(p){ctx.fillStyle=p.c;ctx.fillRect(p.x+p.vx*19,p.y+p.vy*19,2,2)});reveal();return}
+  // Time in milliseconds; x/y/radius relative to the viewport. Rings, peonies and a willow finale.
+  shots=[[.53,.37,0,.34,0],[.24,.39,720,.18,2],[.79,.41,910,.21,1],[.49,.32,1590,.30,1],
+    [.27,.40,2340,.22,0],[.75,.35,2510,.22,2],[.51,.34,3230,.35,2],
+    [.34,.45,3530,.17,0],[.68,.46,3640,.19,1]];
+  start=performance.now();deadline=start+5950;frame=requestAnimationFrame(draw);timer=setTimeout(reveal,5650);
+}
+function draw(now){
+  var dt=lastFrame?Math.min(2.2,(now-lastFrame)/16.667):1;lastFrame=now;
+  ctx.clearRect(0,0,w,h);var scale=Math.min(w,h),elapsed=now-start;
+  var svgScale=Math.max(w/1200,h/640), waterY=(h-640*svgScale)/2+423*svgScale;
+  var waterDepth=Math.max(1,h-waterY);
+  ctx.lineCap='round';
+  flashes=flashes.filter(function(f){
+    f.age+=dt;var t=f.age/32;if(t>=1)return false;
+    var g=ctx.createRadialGradient(f.x,f.y,0,f.x,f.y,Math.max(8,f.r*(.16+t*.72)));
+    g.addColorStop(0,'#fffefa');g.addColorStop(.18,f.c);g.addColorStop(1,'transparent');
+    ctx.globalAlpha=.72*Math.pow(1-t,2);ctx.fillStyle=g;ctx.fillRect(f.x-f.r,f.y-f.r,f.r*2,f.r*2);
+    ctx.globalAlpha=.26*(1-t);ctx.fillStyle=f.c;
+    for(var k=0;k<6;k++){var yy=waterY+waterDepth*(.14+k*.08),ww=f.r*(.13+k*.038);ctx.fillRect(f.x-ww/2+Math.sin(k*1.2+t*4)*8,yy,ww,1+k*.24)}
+    return true;
+  });
+  ctx.globalAlpha=1;
+  shots=shots.filter(function(s){
+    var m=(elapsed-s[2])/700,x=w*s[0],bottom=waterY+6,top=h*s[1];
+    if(m>=1){burst(x,top,scale*s[3],s[4]);return false}
+    if(m>=0){var ease=1-Math.pow(1-m,1.5),y=bottom+(top-bottom)*ease;
+      var grad=ctx.createLinearGradient(x,y,x,y+25);grad.addColorStop(0,'#fff2ce');grad.addColorStop(1,'transparent');
+      ctx.strokeStyle=grad;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x,y+25);ctx.lineTo(x,y);ctx.stroke();
+      ctx.fillStyle='#fff2ce';ctx.fillRect(x-1,y-1,2,2);
+      ctx.globalAlpha=.29;ctx.fillStyle=palettes[theme][0];ctx.fillRect(x+Math.sin(m*10)*4-5,waterY+waterDepth*.20,10,1.2);ctx.globalAlpha=1;
+    }return true;
+  });
+  ctx.globalCompositeOperation='lighter';
+  for(var i=particles.length-1;i>=0;i--){
+    var p=particles[i];p.age+=dt;if(p.age>p.life){particles.splice(i,1);continue}if(p.age<p.delay)continue;
+    p.path.push([p.x,p.y]);if(p.path.length>(p.willow?10:6))p.path.shift();
+    p.x+=p.vx*dt;p.y+=p.vy*dt;var drag=Math.pow(p.willow?.988:.981,dt);
+    p.vx*=drag;p.vy=p.vy*drag+(p.willow?.040:.026)*dt;
+    var life=1-p.age/p.life, flicker=(p.age>31&&p.salt>.48)?(.64+.36*Math.sin(p.age*.47+p.salt*70)):1;
+    var alpha=Math.pow(life,.94)*(.45+.55*flicker);
+    ctx.globalAlpha=alpha*.55;ctx.strokeStyle=p.c;ctx.lineWidth=p.r*.9+.35;
+    if(p.path.length){ctx.beginPath();ctx.moveTo(p.path[0][0],p.path[0][1]);for(var j=1;j<p.path.length;j++)ctx.lineTo(p.path[j][0],p.path[j][1]);ctx.lineTo(p.x,p.y);ctx.stroke()}
+    ctx.globalAlpha=alpha*.20;ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,p.r*2.7,0,Math.PI*2);ctx.fill();
+    ctx.globalAlpha=alpha;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
+    if(p.age<17||p.salt>.81){ctx.globalAlpha=alpha*.87;ctx.fillStyle='#fffbed';ctx.fillRect(p.x-.48,p.y-.48,1.45,1.45)}
+    if(p.salt>.91&&p.age>20&&flicker>.89){var gl=2.6+p.r;ctx.strokeStyle='#fffbed';ctx.globalAlpha=alpha*.45;ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(p.x-gl,p.y);ctx.lineTo(p.x+gl,p.y);ctx.moveTo(p.x,p.y-gl);ctx.lineTo(p.x,p.y+gl);ctx.stroke()}
+    if(p.salt>.68){ctx.globalAlpha=alpha*.7;ctx.fillStyle='#fff7dc';ctx.fillRect(p.x,p.y,.92,.92)}
+    if(i%4===0&&p.y<waterY){var yr=waterY+Math.min(waterDepth*.90,(waterY-p.y)*.33+4);
+      ctx.globalAlpha=alpha*.15;ctx.fillStyle=p.c;ctx.fillRect(p.x+Math.sin(yr*.14+elapsed*.004)*5-1,yr,p.r*5,1.1)}
+  }
+  ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
+  if(now<deadline||particles.length)frame=requestAnimationFrame(draw);else frame=0;
+}
+function reset(){lit=false;cancelAnimationFrame(frame);clearTimeout(timer);clearTimeout(animationTimer);particles=[];shots=[];flashes=[];if(ctx)ctx.clearRect(0,0,w,h);scene.classList.remove('show-greeting','playing');by('bridge').textContent='点亮大桥';lights.forEach(function(e){e.setAttribute('fill','#617a7c');e.setAttribute('opacity','.22');e.setAttribute('r','2.1')});status('轻点画面：先点亮大桥，再放烟花。')}
+by('bridge').onclick=bridge;by('fire').onclick=fire;by('scene-hit').onclick=function(){if(lit)fire();else bridge()};by('reset').onclick=reset;
+by('personal').onclick=function(){var e=by('editor');e.hidden=!e.hidden;this.setAttribute('aria-expanded',String(!e.hidden));if(!e.hidden)by('wish').focus()};by('wish').oninput=function(){by('message').textContent=this.value.trim()||'2027 新年快乐'};
+Array.prototype.forEach.call(d.querySelectorAll('.color'),function(b){b.onclick=function(){theme=b.dataset.color;d.documentElement.style.setProperty('--accent',palettes[theme][0]);Array.prototype.forEach.call(d.querySelectorAll('.color'),function(x){x.setAttribute('aria-pressed',String(x===b))});if(lit)lights.forEach(function(e){e.setAttribute('fill',palettes[theme][0])})}});
+function nofull(){status('这个窗口不支持全屏，普通模式也能玩。')}
+by('full').onclick=function(){try{if(d.fullscreenElement){d.exitFullscreen();return}var el=d.documentElement,fn=el.requestFullscreen||el.webkitRequestFullscreen;if(!fn){nofull();return}var p=fn.call(el);if(p&&p.catch)p.catch(nofull)}catch(e){nofull()}};
+d.addEventListener('fullscreenchange',function(){by('full').textContent=d.fullscreenElement?'退出全屏':'全屏';size()});window.addEventListener('resize',size);size();
+})();
+</script></body></html>
