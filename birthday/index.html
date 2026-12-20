@@ -85,6 +85,15 @@ main[data-step="2"] .elsa-cut,main[data-step="3"] .elsa-cut{animation:soft-greet
 @keyframes soft-greeting{0%{opacity:0;transform:translateY(6%) scale(.95)}60%{opacity:1;transform:translateY(-2%) rotate(-1.8deg)}100%{opacity:1;transform:none}}
 @media(max-width:520px){.elsa-cut .frost-frame{height:120px}}
 @media(prefers-reduced-motion:reduce){.actor{animation:none!important}}
+
+#note[hidden]{display:none}
+.note .gold-wish{display:block;text-align:center;position:relative;font-weight:800;font-size:clamp(1.8rem,6.5vw,4rem);letter-spacing:.095em;line-height:1.2;margin:0 auto .32em;padding:.12em .05em;color:#ffdb78;isolation:isolate;filter:drop-shadow(0 2px 1px #ad631c) drop-shadow(0 0 10px #f4b85563);text-wrap:balance}
+@supports ((background-clip:text) or (-webkit-background-clip:text)){
+.note .gold-wish{background:linear-gradient(180deg,#fff7ca 12%,#ffe693 35%,#ffd066 52%,#f5ab3d 64%,#fff1a4 90%);background-clip:text;-webkit-background-clip:text;color:transparent;text-shadow:none}}
+.note:not([hidden]) .gold-wish{animation:gold-wish-pop .82s cubic-bezier(.18,.73,.27,1) both}
+@keyframes gold-wish-pop{0%{opacity:0;transform:translateY(19px) scale(.60)}55%{opacity:1;transform:translateY(-7px) scale(1.095)}78%{transform:translateY(2px) scale(.985)}100%{opacity:1;transform:none}}
+@media(max-width:420px){.note .gold-wish{letter-spacing:.035em}}
+@media(prefers-reduced-motion:reduce){.note:not([hidden]) .gold-wish{animation:none}}
 </style></head><body><div class="sky" aria-hidden="true"></div><div class="confetti" aria-hidden="true"></div>
 <main data-step="0"><header><p class="eyebrow">A LITTLE BIRTHDAY MAGIC</p><h1>今天，星星听你的</h1><p class="sub">今晚，三个朋友带着蛋糕和礼物来找你。</p></header>
 <div class="stage"><svg class="art" viewBox="75 62 230 225" role="img" aria-label="粉色圆形蛋糕，上面坐着小小的罗小黑">
@@ -136,13 +145,13 @@ main[data-step="2"] .elsa-cut,main[data-step="3"] .elsa-cut{animation:soft-greet
 <rect x="104" y="161" width="43" height="36" rx="4" fill="#d9a15d"/><path d="M105 171h40m-21-10v36m0-35c-18-7-8-15 0 0 12-19 18-4 0 0" stroke="#fdf0bf" stroke-width="3" fill="none"/>
 <rect x="47" y="173" width="36" height="24" rx="4" fill="#7caecb"/><path d="M48 179h34m-16-6v24m0-23c-12-5-10-12 0 0 11-12 15-4 0 0" stroke="#e7f9ff" stroke-width="3" fill="none"/>
 </g></svg></figure></div></div>
-<canvas id="fireworks" aria-hidden="true"></canvas><div class="actions"><div id="dialogue" aria-live="polite" role="status"></div><button id="blow" type="button">打开星空礼物</button><div id="note" class="note" hidden tabindex="-1" role="status"><strong>祝暖暖13岁生日快乐！</strong><p>不管长到几岁，开心的事想讲给爸爸听，<br>委屈的时候也随时可以找我。<br>愿你新的一岁，有喜欢做的事，有一起大笑的朋友。</p><button id="again" class="replay" type="button">再许一次愿</button></div><button id="voice" type="button" class="replay" aria-pressed="false">开启角色朗读</button></div><footer class="credits">角色画面：<a href="https://luoxiaohei-movie.com/2nd/character/" rel="noopener noreferrer" target="_blank">《罗小黑战记》片方</a> · <a href="https://wallpapers.com/frozen-png?p=2" rel="noopener noreferrer" target="_blank">艾莎图源</a></footer></main>
+<canvas id="fireworks" aria-hidden="true"></canvas><div class="actions"><div id="dialogue" aria-live="polite" role="status"></div><button id="blow" type="button">打开星空礼物</button><div id="note" class="note" hidden tabindex="-1" role="status"><strong class="gold-wish">祝暖暖生日快乐</strong><p>不管长到几岁，开心的事想讲给爸爸听，<br>委屈的时候也随时可以找我。<br>愿你新的一岁，有喜欢做的事，有一起大笑的朋友。</p><button id="again" class="replay" type="button">再许一次愿</button></div><button id="voice" type="button" class="replay" aria-pressed="false">开启角色朗读</button></div><footer class="credits">角色画面：<a href="https://luoxiaohei-movie.com/2nd/character/" rel="noopener noreferrer" target="_blank">《罗小黑战记》片方</a> · <a href="https://wallpapers.com/frozen-png?p=2" rel="noopener noreferrer" target="_blank">艾莎图源</a></footer></main>
 <script>
 (()=>{
  const q=s=>document.querySelector(s), m=q('main'),dlg=q('#dialogue'),go=q('#blow'),note=q('#note'),art=q('.stage'),voice=q('#voice'),canvas=q('#fireworks'),sky=q('.sky'), reduce=matchMedia('(prefers-reduced-motion: reduce)'),engine=window.speechSynthesis;
  const line1='今天你最大！看，蛋糕上有只小小的我！我替你守着，一口都没偷吃。……奶油不算。';
  const line2='暖暖，愿你十三岁这一年，有好多让你偷偷笑起来的小事。现在，闭上眼睛，许一个只属于你的愿望吧。';
- let step=0,speaking=false,frame=0,timer=0;
+ let step=0,speaking=false,frame=0;
  for(let i=0;i<68;i++){const p=document.createElement('i'),r=i%13===0?4:1+i%2;p.style.cssText='left:'+(i*153.13%100)+'%;top:'+(i*127.27%100)+'%;width:'+r+'px;height:'+r+'px;opacity:'+(.23+(i%7)*.09);sky.append(p)}
  function availableVoice(){return engine?.getVoices().find(v=>v.localService&&/^zh([-_]|$)/i.test(v.lang))}
  const say=(t,pitch)=>{if(!speaking)return;const v=availableVoice();if(!v)return;engine.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.pitch=pitch;u.rate=.94;engine.speak(u)};
@@ -150,8 +159,9 @@ main[data-step="2"] .elsa-cut,main[data-step="3"] .elsa-cut{animation:soft-greet
  if(engine)engine.onvoiceschanged=syncVoice;syncVoice();
  voice.addEventListener('click',()=>{speaking=!speaking;if(!speaking)engine.cancel();syncVoice();if(step===1)say(line1,1.17);if(step===2)say(line2,.99)});
  const lines=(who,words)=>{const b=document.createElement('b');b.textContent=who;dlg.replaceChildren(b,document.createTextNode(words))};
- function fireworks(){
- const ctx=canvas.getContext('2d');if(!ctx)return;
+ function fireworks(onFinished){
+ if(reduce.matches){onFinished();return;}
+ const ctx=canvas.getContext('2d');if(!ctx){onFinished();return;}
  const w=innerWidth,h=innerHeight,scale=Math.min(w,h),d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);const bursts=[];
  const burst=(x,y,delay,color,kind)=>{
   const dots=[], radius=scale*(kind==='thirteen'?.25:kind==='final'?.23:kind==='peony'?.115:kind==='star'?.14:.188);
@@ -207,15 +217,15 @@ main[data-step="2"] .elsa-cut,main[data-step="3"] .elsa-cut{animation:soft-greet
  const outline=['cat','butterfly','star','thirteen'].includes(b.kind);
  if(outline&&a>440){ctx.save();ctx.globalAlpha=fade*.22;ctx.shadowBlur=8;ctx.shadowColor=b.color;ctx.beginPath();for(const [x,y] of b.dots){const xx=b.x+x*b.radius*e,yy=b.y+y*b.radius*e+Math.pow(a/1200,2)*10;ctx.moveTo(xx+1.4,yy);ctx.arc(xx,yy,1.4,0,Math.PI*2)}ctx.fill();ctx.restore()}
  b.dots.forEach(([x,y],i)=>{const yy=b.y+y*b.radius*e+Math.pow(a/1200,2)*10,xx=b.x+x*b.radius*e;ctx.globalAlpha=fade*(.55+.45*Math.sin(i*3.71+a*.02)**2);ctx.beginPath();ctx.arc(xx,yy,(outline?1.20:1.1)+(i%4)*.27,0,Math.PI*2);ctx.fill();if(i%3===0){ctx.globalAlpha=fade*.28;ctx.beginPath();ctx.moveTo(xx,yy);ctx.lineTo(xx-x*5,yy-y*5-3);ctx.stroke()}});
- }ctx.globalAlpha=1;if(t<end)frame=requestAnimationFrame(draw);else{ctx.clearRect(0,0,w,h);frame=0}}
- if(!reduce.matches)frame=requestAnimationFrame(draw)
+ }ctx.globalAlpha=1;if(t<end)frame=requestAnimationFrame(draw);else{ctx.clearRect(0,0,w,h);frame=0;onFinished()}}
+ frame=requestAnimationFrame(draw)
  }
  go.addEventListener('click',()=>{
   if(step===0){step=1;lines('罗小黑',line1);say(line1,1.17);go.textContent='看看艾莎的礼物'}
   else if(step===1){step=2;lines('艾莎',line2);say(line2,.99);go.textContent='许好愿了 · 吹蜡烛'}
-  else if(step===2){step=3;engine?.cancel();art.classList.add('blown');dlg.replaceChildren();go.hidden=true;fireworks();timer=setTimeout(()=>{note.hidden=false;say('祝暖暖十三岁生日快乐！愿你新的一岁，有喜欢做的事，有一起大笑的朋友。',.99);note.focus({preventScroll:true});note.scrollIntoView({block:'nearest',behavior:reduce.matches?'instant':'smooth'})},reduce.matches?0:6460)}
+  else if(step===2){step=3;engine?.cancel();art.classList.add('blown');dlg.replaceChildren();go.hidden=true;fireworks(()=>{note.hidden=false;say('祝暖暖十三岁生日快乐！愿你新的一岁，有喜欢做的事，有一起大笑的朋友。',.99);note.focus({preventScroll:true});note.scrollIntoView({block:'nearest',behavior:reduce.matches?'instant':'smooth'})})}
   m.dataset.step=String(step)
  });
- q('#again').addEventListener('click',()=>{cancelAnimationFrame(frame);clearTimeout(timer);engine?.cancel();canvas.width=0;step=0;m.dataset.step='0';art.classList.remove('blown');note.hidden=true;dlg.replaceChildren();go.textContent='打开星空礼物';go.hidden=false;go.focus({preventScroll:true})})
+ q('#again').addEventListener('click',()=>{cancelAnimationFrame(frame);engine?.cancel();canvas.width=0;step=0;m.dataset.step='0';art.classList.remove('blown');note.hidden=true;dlg.replaceChildren();go.textContent='打开星空礼物';go.hidden=false;go.focus({preventScroll:true})})
 })();
 </script></body></html>
