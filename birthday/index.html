@@ -154,9 +154,36 @@ main[data-step="2"] .elsa-cut,main[data-step="3"] .elsa-cut{animation:soft-greet
  const ctx=canvas.getContext('2d');if(!ctx)return;
  const w=innerWidth,h=innerHeight,scale=Math.min(w,h),d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);const bursts=[];
  const burst=(x,y,delay,color,kind)=>{
-  const dots=[], radius=scale*(kind==='final'?.24:kind==='heart'?.17:kind==='peony'?.125:.17);
+  const dots=[], radius=scale*(kind==='thirteen'?.25:kind==='final'?.23:kind==='peony'?.115:kind==='star'?.14:.188);
   function ring(cx,cy,rx,ry,n){for(let i=0;i<n;i++){const a=i/n*6.283;dots.push([cx+Math.cos(a)*rx,cy+Math.sin(a)*ry])}}
-  if(kind==='paw'){ring(0,.22,.38,.30,52);[-.49,-.17,.17,.49].forEach((a,i)=>ring(a,i===0||i===3?-.21:-.43,.11,.15,18))}
+  function path(points,step=.029){
+   for(let i=1;i<points.length;i++){const [x,y]=points[i-1], [X,Y]=points[i], n=Math.max(1,Math.ceil(Math.hypot(X-x,Y-y)/step));for(let j=0;j<n;j++){const u=j/n;dots.push([x+(X-x)*u,y+(Y-y)*u])}}dots.push(points[points.length-1])
+  }
+  function curve(start,segments,mirror=1,step=.032){
+   let [x,y]=start;
+   for(const [a,b,c,d,e,f] of segments){const n=Math.max(4,Math.ceil((Math.hypot(x-a,y-b)+Math.hypot(a-c,b-d)+Math.hypot(c-e,d-f))/step));
+    for(let j=0;j<n;j++){const t=j/n,k=1-t;dots.push([mirror*(k*k*k*x+3*k*k*t*a+3*k*t*t*c+t*t*t*e),k*k*k*y+3*k*k*t*b+3*k*t*t*d+t*t*t*f])}
+    x=e;y=f
+   }
+  }
+  if(kind==='cat'){
+   curve([0,-.44],[[.15,-.44,.34,-.48,.49,-.40],[.76,-.80,.82,-.87,.86,-.70],[.94,-.42,.91,-.23,.86,-.12],[1.01,.25,.79,.56,.52,.64],[.32,.73,.10,.74,0,.73]],1);
+   curve([0,-.44],[[.15,-.44,.34,-.48,.49,-.40],[.76,-.80,.82,-.87,.86,-.70],[.94,-.42,.91,-.23,.86,-.12],[1.01,.25,.79,.56,.52,.64],[.32,.73,.10,.74,0,.73]],-1);
+   for(const sign of [-1,1]){ring(sign*.32,.13,.12,.18,20);path([[sign*.59,.34],[sign*.98,.28]],.05);path([[sign*.58,.44],[sign*.92,.51]],.05)}
+   path([[-.07,.39],[0,.45],[.07,.39]],.036)
+  }else if(kind==='butterfly'){
+   for(const m of [-1,1]){
+    curve([.07,-.02],[[.33,-.69,.66,-.86,.88,-.61],[1.12,-.38,.83,-.04,.53,.04],[.94,.15,.65,.70,.32,.64],[.17,.59,.07,.31,.07,-.02]],m,.036);
+    curve([.05,-.34],[[.12,-.53,.23,-.60,.27,-.59]],m,.036);
+    path([[m*.14,.13],[m*.37,.15],[m*.63,.12]],.056)
+   }ring(0,.14,.06,.45,36)
+  }else if(kind==='star'){
+   const star=Array.from({length:11},(_,i)=>{const a=i*Math.PI/5-Math.PI/2,r=i%2?.43:1;return[Math.cos(a)*r,Math.sin(a)*r]});path(star,.033);
+   for(const a of [0,Math.PI/2,Math.PI,Math.PI*1.5])for(const d of [1.1,1.22])dots.push([Math.cos(a)*d,Math.sin(a)*d])
+  }else if(kind==='thirteen'){
+   path([[-.91,-.30],[-.60,-.61],[-.60,.59]],.022);path([[-.88,.59],[-.33,.59]],.026);
+   curve([.02,-.46],[[.29,-.75,.76,-.66,.76,-.35],[.76,-.12,.48,-.04,.33,-.04],[.66,-.03,.84,.08,.84,.34],[.84,.71,.26,.78,-.01,.49]],1,.021);
+  }else if(kind==='paw'){ring(0,.22,.38,.30,52);[-.49,-.17,.17,.49].forEach((a,i)=>ring(a,i===0||i===3?-.21:-.43,.11,.15,18))}
   else if(kind==='snow'){for(let j=0;j<6;j++){const a=j*Math.PI/3;for(let t=1;t<=12;t++){const r=t/13;dots.push([Math.cos(a)*r,Math.sin(a)*r])}for(const r of [.42,.66])for(const p of [-1,1])for(let k=1;k<=4;k++){const c=k*.048;dots.push([Math.cos(a)*r+Math.cos(a+p*.88)*c,Math.sin(a)*r+Math.sin(a+p*.88)*c])}}}
   else if(kind==='heart'){for(let j=0;j<94;j++){const a=j/94*Math.PI*2;const x=Math.pow(Math.sin(a),3),y=-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))/17;dots.push([x,y]);if(j%3===0)dots.push([x*.69,y*.69])}}
   else if(kind==='peony'){ring(0,0,1,1,64);ring(0,0,.64,.64,40);ring(0,0,.26,.26,20)}
@@ -166,9 +193,9 @@ main[data-step="2"] .elsa-cut,main[data-step="3"] .elsa-cut{animation:soft-greet
  // Three waves and a gold finale, in the upper sky above the cake.
  const show=[
   [.22,.35,240,'#ffd497','paw'],[.76,.32,500,'#acecff','snow'],[.49,.22,800,'#ffc4de','heart'],
-  [.17,.26,1700,'#8cdefb','peony'],[.83,.42,1940,'#ffc98f','peony'],[.58,.33,2240,'#ffe1ea','peony'],[.34,.26,2470,'#b8f4dc','peony'],
-  [.24,.43,3260,'#e4beff','peony'],[.77,.29,3490,'#ffbad6','heart'],[.50,.17,3750,'#b8eaff','snow'],
-  [.81,.39,4410,'#b4f0dc','peony'],[.47,.27,4680,'#ffe2a1','final']
+  [.18,.21,1580,'#ffe199','star'],[.77,.38,1960,'#ddb7ff','butterfly'],[.27,.35,2500,'#aef8d1','cat'],[.64,.21,2770,'#ffbc8d','peony'],
+  [.76,.32,3330,'#a8dcff','snow'],[.23,.26,3760,'#ffbad6','heart'],[.78,.18,4190,'#b4f0dc','star'],
+  [.24,.42,4710,'#e1c2ff','peony'],[.76,.39,4840,'#f7b8c8','peony'],[.50,.23,5170,'#ffe2a1','thirteen']
  ];
  for(const args of show)burst(...args);
  const end=show[show.length-1][2]+2300;
@@ -177,14 +204,16 @@ main[data-step="2"] .elsa-cut,main[data-step="3"] .elsa-cut{animation:soft-greet
  for(const b of bursts){const a=t-b.delay;if(a<0||a>2300)continue;const p=Math.min(a/820,1),e=1-Math.pow(1-p,3),fade=Math.max(0,1-Math.max(0,a-620)/1680);
  if(a<220){ctx.globalAlpha=1-a/220;ctx.fillStyle='#ffeed6';ctx.beginPath();ctx.arc(b.x,b.y,4+a*.028,0,Math.PI*2);ctx.fill()}
  ctx.fillStyle=b.color;ctx.strokeStyle=b.color;
- b.dots.forEach(([x,y],i)=>{const yy=b.y+y*b.radius*e+Math.pow(a/1200,2)*10,xx=b.x+x*b.radius*e;ctx.globalAlpha=fade*(.55+.45*Math.sin(i*3.71+a*.02)**2);ctx.beginPath();ctx.arc(xx,yy,1.1+(i%4)*.27,0,Math.PI*2);ctx.fill();if(i%3===0){ctx.globalAlpha=fade*.28;ctx.beginPath();ctx.moveTo(xx,yy);ctx.lineTo(xx-x*5,yy-y*5-3);ctx.stroke()}});
+ const outline=['cat','butterfly','star','thirteen'].includes(b.kind);
+ if(outline&&a>440){ctx.save();ctx.globalAlpha=fade*.22;ctx.shadowBlur=8;ctx.shadowColor=b.color;ctx.beginPath();for(const [x,y] of b.dots){const xx=b.x+x*b.radius*e,yy=b.y+y*b.radius*e+Math.pow(a/1200,2)*10;ctx.moveTo(xx+1.4,yy);ctx.arc(xx,yy,1.4,0,Math.PI*2)}ctx.fill();ctx.restore()}
+ b.dots.forEach(([x,y],i)=>{const yy=b.y+y*b.radius*e+Math.pow(a/1200,2)*10,xx=b.x+x*b.radius*e;ctx.globalAlpha=fade*(.55+.45*Math.sin(i*3.71+a*.02)**2);ctx.beginPath();ctx.arc(xx,yy,(outline?1.20:1.1)+(i%4)*.27,0,Math.PI*2);ctx.fill();if(i%3===0){ctx.globalAlpha=fade*.28;ctx.beginPath();ctx.moveTo(xx,yy);ctx.lineTo(xx-x*5,yy-y*5-3);ctx.stroke()}});
  }ctx.globalAlpha=1;if(t<end)frame=requestAnimationFrame(draw);else{ctx.clearRect(0,0,w,h);frame=0}}
  if(!reduce.matches)frame=requestAnimationFrame(draw)
  }
  go.addEventListener('click',()=>{
   if(step===0){step=1;lines('罗小黑',line1);say(line1,1.17);go.textContent='看看艾莎的礼物'}
   else if(step===1){step=2;lines('艾莎',line2);say(line2,.99);go.textContent='许好愿了 · 吹蜡烛'}
-  else if(step===2){step=3;engine?.cancel();art.classList.add('blown');dlg.replaceChildren();go.hidden=true;fireworks();timer=setTimeout(()=>{note.hidden=false;say('祝暖暖十三岁生日快乐！愿你新的一岁，有喜欢做的事，有一起大笑的朋友。',.99);note.focus({preventScroll:true});note.scrollIntoView({block:'nearest',behavior:reduce.matches?'instant':'smooth'})},reduce.matches?0:5550)}
+  else if(step===2){step=3;engine?.cancel();art.classList.add('blown');dlg.replaceChildren();go.hidden=true;fireworks();timer=setTimeout(()=>{note.hidden=false;say('祝暖暖十三岁生日快乐！愿你新的一岁，有喜欢做的事，有一起大笑的朋友。',.99);note.focus({preventScroll:true});note.scrollIntoView({block:'nearest',behavior:reduce.matches?'instant':'smooth'})},reduce.matches?0:6460)}
   m.dataset.step=String(step)
  });
  q('#again').addEventListener('click',()=>{cancelAnimationFrame(frame);clearTimeout(timer);engine?.cancel();canvas.width=0;step=0;m.dataset.step='0';art.classList.remove('blown');note.hidden=true;dlg.replaceChildren();go.textContent='打开星空礼物';go.hidden=false;go.focus({preventScroll:true})})
