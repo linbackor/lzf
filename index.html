@@ -1,28 +1,112 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="驻车之后，点亮大桥，在海面放一场烟花。"><meta name="color-scheme" content="dark"><meta name="scene-version" content="4"><title>美丽的夜空</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="随北京时间变化的珠海海岸，驻车之后点亮大桥，放一场烟花。"><meta name="color-scheme" content="dark"><meta name="scene-version" content="5"><title>美丽的夜空</title>
 <style>
 :root{color-scheme:dark;--ink:#f3f0e6;--muted:#9aafbe;--gold:#f6d795;--accent:#f6d795}*{box-sizing:border-box}body{margin:0;background:#071017;color:var(--ink);font:16px system-ui,"PingFang SC","Microsoft YaHei",sans-serif}button,input{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.shell{width:min(100%,1600px);margin:auto;padding:18px 24px}.top,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.top{margin-bottom:14px}.brand{font-size:14px;letter-spacing:.16em;display:flex;align-items:center;gap:10px}.dot{width:8px;height:8px;border-radius:50%;background:#82d9b7;box-shadow:0 0 14px #68cfab}.park{border:1px solid #2c4c48;border-radius:20px;color:#a9d6c8;padding:6px 11px;font-size:12px}.scene{position:relative;height:clamp(300px,calc(100dvh - 190px),760px);min-height:290px;overflow:hidden;isolation:isolate;border:1px solid #304250;border-radius:24px;background:#0c2333;box-shadow:0 22px 60px #0007}.scene>svg,.scene>canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.scene>svg{object-fit:cover}.scene>canvas{z-index:2}.playing .copy{opacity:.12;transition:opacity 450ms}.playing .greeting{opacity:0}.copy{position:absolute;z-index:3;left:clamp(19px,5%,80px);top:13%;pointer-events:none}.eyebrow{margin:0 0 12px;font-size:12px;letter-spacing:.22em;color:#e7ce92}.copy h1{font-size:clamp(42px,7.4vw,106px);font-weight:600;line-height:1;letter-spacing:.06em;margin:0 0 16px;text-shadow:0 4px 32px #0009}.copy p:last-child{margin:0;color:#bbd0db;letter-spacing:.03em;font-size:clamp(13px,2vw,20px)}.legend{position:absolute;right:4%;bottom:7%;font-size:11px;letter-spacing:.18em;color:#a2c1ca;z-index:3;pointer-events:none}.scene-hit{position:absolute;inset:0;background:transparent;border:0;z-index:4}.scene-hit:focus-visible{outline-offset:-5px}.greeting{position:absolute;left:5%;right:5%;top:51%;z-index:3;text-align:center;pointer-events:none;opacity:0;transform:translateY(10px);transition:opacity 600ms,transform 600ms;letter-spacing:.08em;color:#fff0be;font-size:clamp(23px,5.5vw,74px);font-weight:700;text-shadow:0 2px 12px #031422,0 0 30px #eb985ead;overflow-wrap:anywhere}.greeting small{display:block;margin-top:12px;font-size:13px;letter-spacing:.25em}.show-greeting .greeting{opacity:1;transform:none}.show-greeting .copy{opacity:.22;transition:opacity .4s}.bar{margin-top:14px}.actions,.utilities{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.action,.quiet{min-height:45px;border-radius:13px;padding:9px 16px;border:1px solid #365263;background:#142833}.action.main{background:var(--gold);color:#19212a;font-weight:700;border-color:var(--gold)}.action:active,.quiet:active{transform:translateY(1px)}.quiet{color:#bccdd6;background:transparent;font-size:13px}.status-line{font-size:12px;color:var(--muted);margin:10px 0 0}.editor{padding:14px;margin-top:12px;background:#102431;border-radius:12px;border:1px solid #345263}.editor label{display:block;color:#ccd9df;margin-bottom:6px}.editor input{background:#06131e;color:white;border:1px solid #54717d;border-radius:8px;padding:10px;min-height:44px;width:min(100%,390px);margin-bottom:8px}.colors{display:flex;gap:8px;flex-wrap:wrap}.colors button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}[hidden]{display:none!important}
 @media(max-width:600px){#moon-face{transform:translate(758px,224px)}.shell{padding:12px}.scene{height:52dvh;min-height:310px;border-radius:18px}.copy{top:14%}.legend{font-size:9px;bottom:5%}.bar{gap:8px}.action,.quiet{padding-inline:12px}.copy h1{font-size:clamp(40px,12vw,64px)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+#scene{--sky-top:#071323;--sky-mid:#103347;--sky-horizon:#715b60;--sea-top:#254957;--sea-mid:#102f3c;--sea-deep:#06131e;--ridge-far:#183342;--ridge-near:#102831;--edge:#06131b;--ship-visibility:0;--star-visibility:1;--moon-visibility:1;--road-visibility:1;--sun-visibility:0}
+#scene.twilight{--ship-visibility:.65;--star-visibility:.32;--moon-visibility:.9;--road-visibility:.88;--sun-visibility:1;--ridge-far:#535873;--ridge-near:#394556;--edge:#223e4c}
+#scene.daylight{--ship-visibility:1;--star-visibility:0;--moon-visibility:0;--road-visibility:0;--sun-visibility:1;--ridge-far:#83a4b3;--ridge-near:#658995;--edge:#375b66}
+#scene #stars{opacity:var(--star-visibility)}
+#scene #moon-face{opacity:var(--moon-visibility)}
+#scene #sun-body,#scene #sun-reflection{opacity:calc(var(--sun-visibility) * var(--sun-exposure,1) * var(--weather-sun,1))}
+#scene #day-traffic,#scene #air-traffic{opacity:var(--ship-visibility)}
+#scene #night-traffic{opacity:var(--road-visibility)}
+#scene:not(.night) #meteors{display:none}
+#coastal-traffic>*{animation:road-run var(--dur) linear var(--wait) infinite;offset-path:path('M-24 393Q293 415 583 371T1224 323');offset-anchor:0 0;offset-rotate:auto}
+#coastal-traffic>.reverse{animation-direction:reverse;offset-rotate:auto 180deg}
+@keyframes road-run{from{offset-distance:0%}to{offset-distance:100%}}
+#day-traffic .ferry-motion{animation:sail var(--dur) linear var(--wait) infinite;opacity:.95}
+#day-traffic .sail-east{animation-direction:reverse}
+#air-traffic .flight-motion{animation:flight 43s linear -13s infinite}
+@keyframes sail{from{transform:translate(-175px,0)}to{transform:translate(1330px,0)}}
+@keyframes flight{from{transform:translate(-160px,146px) rotate(-2deg)}80%,to{transform:translate(1330px,95px) rotate(-2deg)}}
+#scene .copy{padding:12px 18px 17px;margin-left:-18px;max-width:95%;background:radial-gradient(ellipse at 28% 48%,#04182749,transparent 75%)}
+#scene.daylight .eyebrow{color:#173946;text-shadow:0 1px 8px #fff7}#scene.daylight .copy h1{color:#0b2a40;text-shadow:0 3px 22px #fff6df55,0 1px 4px #f1f6ed7a}
+#scene.daylight .copy p:last-child{color:#102c39;text-shadow:0 1px 8px #fffd}
+#scene.daylight #moon-label{display:none}#scene.daylight .legend{color:#eafaff;text-shadow:0 2px 4px #183c53}
+@media(max-width:600px){#scene .copy{padding:10px 12px 14px;margin-left:-12px}#moon-face{transform:translate(742px,225px)}}
+@media(prefers-reduced-motion:reduce){#day-traffic .ferry-motion,#air-traffic .flight-motion,#coastal-traffic>*{animation:none!important}#coastal-traffic>*{offset-distance:var(--still,40%)}}
+</style><style id="zh-weather-css">
+#scene[data-weather=rain]{--weather-sun:.12}
+#scene[data-weather=overcast]{--weather-sun:.35}
+#scene[data-weather=cloudy]{--weather-sun:.86}
+#zhWeatherArt,#zhWeatherWater,#zhWeatherRain{pointer-events:none}
+#zhWeatherArt{--cloud-top:#fff9ed;--cloud-base:#a4c0d4;color:#fff8df;opacity:0;transition:opacity 1.5s}
+#scene[data-time=twilight] #zhWeatherArt,#scene.twilight #zhWeatherArt{--cloud-top:#eab1a3;--cloud-base:#5e7189;color:#e4a490}
+#scene[data-time=night] #zhWeatherArt,#scene.night #zhWeatherArt{--cloud-top:#819ebc;--cloud-base:#253f5c;color:#9ab2cf}
+#scene[data-weather=cloudy] #zhWeatherArt{opacity:.83}
+#scene[data-weather=overcast] #zhWeatherArt,#scene[data-weather=rain] #zhWeatherArt{--cloud-top:#c7d7e0;--cloud-base:#637e96;opacity:.95}
+#scene[data-time=night]:is([data-weather=overcast],[data-weather=rain]) #zhWeatherArt{--cloud-top:#637e99;--cloud-base:#182d43}
+#scene[data-weather=cloudy] .zhCloudDense{opacity:.21}
+#zhWeatherWater{color:#e8f6ff;opacity:0;transition:opacity 1.5s}
+#scene[data-weather=cloudy] #zhWeatherWater{opacity:.27}
+#scene[data-weather=overcast] #zhWeatherWater{opacity:.18}
+#scene[data-weather=rain] #zhWeatherWater{opacity:.12}
+#scene[data-time=night] #zhWeatherWater,#scene.night #zhWeatherWater{color:#849fbd}
+.zhCloudDrift{animation:zhCloudDrift 100s ease-in-out infinite alternate}
+.zhCloudSlow{animation-duration:147s;animation-direction:alternate-reverse}
+@keyframes zhCloudDrift{from{transform:translateX(-120px)}to{transform:translateX(160px)}}
+#zhWeatherRain{opacity:0;transition:opacity 1s}
+#scene[data-weather=rain] #zhWeatherRain{opacity:1}
+.zhRainFall{animation:zhRainFall 2s linear infinite}
+.zhRainFast{animation-duration:1.3s}
+@keyframes zhRainFall{to{transform:translate(-32px,180px)}}
+.zhRainRipples>ellipse{animation:zhRainRipples 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes zhRainRipples{0%{opacity:0;transform:scale(.15)}27%{opacity:.55}100%{opacity:0;transform:scale(1.5)}}
+#zhWeatherTag{position:absolute;right:clamp(12px,2vw,26px);top:clamp(12px,2vw,22px);z-index:5;font:500 clamp(10px,1.4vw,13px) system-ui,sans-serif;color:#f2f5f7;background:#0a2031b5;box-shadow:inset 0 0 0 1px #eff5ff34;border-radius:20px;padding:.45em .75em;pointer-events:auto;white-space:nowrap;letter-spacing:.015em;text-decoration:none}
+@media(prefers-reduced-motion:reduce){.zhCloudDrift,.zhRainFall,.zhRainRipples>ellipse{animation:none!important}}
 </style></head><body><main class="shell"><header class="top"><div class="brand"><span class="dot"></span> 美丽的夜空</div><span class="park">仅限安全驻车后体验</span></header>
 <section class="scene" id="scene" aria-label="珠海海面与跨海大桥插画">
 <svg viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
-<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#071323"/><stop offset=".69" stop-color="#103347"/><stop offset="1" stop-color="#715b60"/></linearGradient>
-<linearGradient id="water" x2="0" y2="1"><stop stop-color="#254957"/><stop offset=".38" stop-color="#102f3c"/><stop offset="1" stop-color="#06131e"/></linearGradient><radialGradient id="halo"><stop stop-color="#ffd9a3" stop-opacity=".5"/><stop offset="1" stop-color="#ffd9a3" stop-opacity="0"/></radialGradient>
+<linearGradient id="sky" x2="0" y2="1"><stop style="stop-color:var(--sky-top)"/><stop offset=".6" style="stop-color:var(--sky-mid)"/><stop offset="1" style="stop-color:var(--sky-horizon)"/></linearGradient>
+<linearGradient id="water" x2="0" y2="1"><stop style="stop-color:var(--sea-top)"/><stop offset=".42" style="stop-color:var(--sea-mid)"/><stop offset="1" style="stop-color:var(--sea-deep)"/></linearGradient>
+<radialGradient id="sun-haze"><stop stop-color="#fff5be" stop-opacity=".78"/><stop offset=".32" stop-color="#ffd887" stop-opacity=".22"/><stop offset="1" stop-color="#ffbb74" stop-opacity="0"/></radialGradient>
+<radialGradient id="sun-fill" cx=".43" cy=".39" r=".66"><stop stop-color="#fffef0"/><stop offset=".6" stop-color="#fff5bc"/><stop offset="1" stop-color="#ffc56b"/></radialGradient>
+<radialGradient id="sun-water"><stop stop-color="#ffedb3" stop-opacity=".28"/><stop offset="1" stop-color="#ffde8a" stop-opacity="0"/></radialGradient>
+<radialGradient id="moon-halo"><stop stop-color="#e2e9ff" stop-opacity=".22"/><stop offset=".36" stop-color="#b9d1ff" stop-opacity=".12"/><stop offset="1" stop-color="#b9d1ff" stop-opacity="0"/></radialGradient>
+<radialGradient id="moon-base" cx=".35" cy=".3" r=".75"><stop stop-color="#30465b"/><stop offset=".65" stop-color="#203247"/><stop offset="1" stop-color="#0f1e32"/></radialGradient>
+<radialGradient id="moon-tone" cx=".4" cy=".32" r=".72"><stop stop-color="#fff8e8"/><stop offset=".65" stop-color="#dedbce"/><stop offset=".92" stop-color="#c6c5c2"/><stop offset="1" stop-color="#929fb0"/></radialGradient>
+<radialGradient id="crater-tone" cx=".36" cy=".39" r=".70"><stop stop-color="#8d8d9e" stop-opacity=".15"/><stop offset=".75" stop-color="#66758d" stop-opacity=".33"/><stop offset="1" stop-color="#fffcf0" stop-opacity=".83"/></radialGradient>
+<clipPath id="moon-lit-clip"><path id="moon-lit"/></clipPath>
+<clipPath id="sea-clip"><rect y="423" width="1200" height="217"/></clipPath>
 </defs>
-<rect width="1200" height="440" fill="url(#sky)"/><ellipse cx="915" cy="204" rx="188" ry="168" fill="url(#halo)" opacity=".37"/><g id="moon-face" transform="translate(918 159)"><circle r="41" fill="#21394a" stroke="#afc0c4" stroke-opacity=".26"/><path id="moon-lit" fill="#f7deb0"/></g>
-<g id="stars"></g><g id="meteors" fill="none" aria-hidden="true"></g>
-<path d="M0 404L80 377 141 381 218 346 301 361 361 346 448 385 504 375 570 395 630 376 709 381 785 354 808 362 886 373 929 367 991 380 1058 345 1134 361 1200 350V443H0Z" fill="#183342"/>
-<path d="M0 427L104 400 158 405 240 379 306 392 388 388 473 418 585 394 645 409 715 407 785 420 867 405 946 412 995 383 1034 390 1109 377 1200 393V450H0Z" fill="#102831"/>
-<rect y="423" width="1200" height="217" fill="url(#water)"/><g id="waves"></g>
-<path d="M0 534Q93 523 171 551L240 640H0Z M1200 550Q1124 548 1055 589L992 640H1200Z" fill="#06131b"/>
+<rect width="1200" height="440" fill="url(#sky)"/>
+<g id="sun-body" transform="translate(600 135)"><circle r="124" fill="url(#sun-haze)"/><circle r="28" fill="url(#sun-fill)"/></g>
+<g id="moon-face" transform="translate(918 153)"><circle r="119" fill="url(#moon-halo)"/><circle r="41" fill="url(#moon-base)" stroke="#c9d9eb" stroke-opacity=".2"/>
+<g clip-path="url(#moon-lit-clip)"><circle r="41" fill="url(#moon-tone)"/><g fill="#748097" opacity=".35"><path d="M-35-11Q-33-26-23-29L-15-25-10-29Q-2-28 0-17L-5-10-3-4-12 2-23-7-31-3Z"/><path d="M6-24L14-26 25-22 27-13 20-13 26-7 22 2Q11 8 5-2L1-11Z"/><path d="M-25 6Q-12 1-8 12L-9 26-15 23-24 18-33 19Z"/><path d="M29 8L37 8 38 16 31 24 21 21 17 15Z"/></g>
+<g fill="url(#crater-tone)"><circle cx="-13" cy="25" r="6.6"/><circle cx="-24" cy="-12" r="5.2"/><circle cx="11" cy="-7" r="6.7"/><circle cx="2" cy="10" r="3.1"/><circle cx="17" cy="19" r="4.2"/><circle cx="27" cy="-13" r="4.8"/><circle cx="-8" cy="-31" r="3.6"/><circle cx="-26" cy="16" r="3.7"/><circle cx="13" cy="30" r="2.2"/></g>
+<path d="M-13 25l-11-11m11 11-3-15m3 15 13 6m-13-6-10 3m10-3 5 14" stroke="#fff9e7" opacity=".40" stroke-width=".85"/><g id="moon-dust"/></g></g>
+<g id="stars"></g><g id="meteors" fill="none" aria-hidden="true"></g><g id="zhWeatherArt" aria-hidden="true">
+<defs><linearGradient id="zhCloudPaint" x1="0" x2="0" y1="0" y2="1"><stop stop-color="var(--cloud-top)"/><stop offset=".5" stop-color="var(--cloud-top)"/><stop offset="1" stop-color="var(--cloud-base)"/></linearGradient>
+<filter id="zhCloudEdge" x="-15%" y="-30%" width="130%" height="175%"><feGaussianBlur stdDeviation="2.7"/></filter>
+<filter id="zhWaterBlur" x="-15%" y="-80%" width="130%" height="260%"><feGaussianBlur stdDeviation="7 1.8"/></filter>
+<g id="zhCloudShape"><path d="M-188 24C-178 11-161 7-143 9c0-17 25-28 50-23 11-26 49-33 80-18C8-60 61-56 77-24c36-7 62 11 64 27 29-3 53 12 55 30-101 19-294 18-384-9Z" fill="url(#zhCloudPaint)" filter="url(#zhCloudEdge)"/><path d="M-174 29Q-106 16-54 27T58 25Q144 16 180 32-2 54-174 29Z" fill="currentColor" opacity=".18"/></g>
+<g id="zhCloudWaterShape" fill="currentColor" filter="url(#zhWaterBlur)"><path d="M-150 3Q-61-10 111 1L168 5Q70 16-117 10Z"/><path d="M-108 18Q-31 15 126 18L141 22Q7 28-95 23Z" opacity=".7"/><path d="M-163 36Q-20 29 106 33Q19 43-143 41Z" opacity=".39"/></g></defs>
+<g class="zhCloudDrift"><use href="#zhCloudShape" transform="translate(190 147) scale(.98 .7)"/><use href="#zhCloudShape" transform="translate(817 113) scale(1.35 .74)"/></g>
+<g class="zhCloudDrift zhCloudSlow"><use href="#zhCloudShape" transform="translate(490 254) scale(.83 .42)" opacity=".64"/><use class="zhCloudDense" href="#zhCloudShape" transform="translate(1085 230) scale(1.33 .48)" opacity=".76"/><use class="zhCloudDense" href="#zhCloudShape" transform="translate(-60 230) scale(1.34 .54)" opacity=".8"/></g>
+</g>
+<g id="air-traffic"><g class="flight-motion" transform="translate(758 117)"><path d="M-99 3H-25" stroke="#ebfaff" stroke-opacity=".45" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="49 4 11"/><path d="M-21-4l5-1 7 5h10l-9-13h6L12 0h7q7 .2 10 4-2 3-10 3H7L-5 19h-5l6-12h-14l-6-5h8Z" fill="#edf6f5" stroke="#456d83" stroke-width=".65"/><path d="M8 4h13" stroke="#47738a" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="1 3"/></g></g>
+<path d="M0 404L80 377 141 381 218 346 301 361 361 346 448 385 504 375 570 395 630 376 709 381 785 354 808 362 886 373 929 367 991 380 1058 345 1134 361 1200 350V443H0Z" style="fill:var(--ridge-far)"/>
+<path d="M0 427L104 400 158 405 240 379 306 392 388 388 473 418 585 394 645 409 715 407 785 420 867 405 946 412 995 383 1034 390 1109 377 1200 393V450H0Z" style="fill:var(--ridge-near)"/>
+<rect y="423" width="1200" height="217" fill="url(#water)"/><g id="waves"></g><g id="zhWeatherWater" aria-hidden="true">
+<g class="zhCloudDrift"><use href="#zhCloudWaterShape" transform="translate(190 483) scale(1.05 .9)"/><use href="#zhCloudWaterShape" transform="translate(817 487) scale(1.42 1.1)"/></g>
+<g class="zhCloudDrift zhCloudSlow"><use href="#zhCloudWaterShape" transform="translate(490 532) scale(.85 .8)" opacity=".67"/><use href="#zhCloudWaterShape" transform="translate(1085 555) scale(1.3 .6)" opacity=".63"/></g></g>
+<g clip-path="url(#sea-clip)"><g id="sun-reflection" transform="translate(600 0)"><ellipse cx="0" cy="485" rx="122" ry="69" fill="url(#sun-water)"/><g id="sun-glints" stroke="#fff5d1" stroke-linecap="round"/></g></g>
+<g id="day-traffic">
+<g transform="translate(0 481) scale(1 .83)"><g class="ferry-motion sail-east" style="--dur:80s;--wait:-32s" transform="translate(411 0)"><path d="M49 1l112 5m-101 0 49 4m-57-3 22 7" stroke="#c6ebed" stroke-opacity=".67" fill="none" stroke-linecap="round"/><path d="M-46-3h110L53 7H-31Z" fill="#304b59"/><path d="M-24-13h65l10 10h-83Z" fill="#eff3df"/><path d="M-14-22h45l8 9h-61Z" fill="#f8f7ed"/><path d="M-13-18H29M-18-9H39" stroke="#527684" stroke-width="3" stroke-dasharray="6 3"/></g></g>
+<g transform="translate(0 539)"><g class="ferry-motion" style="--dur:109s;--wait:-84s" transform="translate(987 0)"><path d="M-54 1-176 12m108-4-37 10m37-14-57 4" stroke="#d7ecdf" stroke-opacity=".54" stroke-linecap="round"/><path d="M-64-4H58L46 10h-95Z" fill="#213d49"/><path d="M-52 2H52l-4 5h-92Z" fill="#ac5d4d"/><path d="M-40-29H-17v25h-23Z" fill="#f6e8c5"/><path d="M-39-24h18" stroke="#648892" stroke-width="3"/><path d="M-14-12h57v8h-57Z" fill="#a3aaa1"/><path d="M-11-18H6v6h-17Zm19 1h16v5H8Zm19 0h15v5H27Z" fill="#ba8054"/><path d="M-29-29v-7m64 18v-9" stroke="#3b5663"/></g></g>
+</g>
+<path d="M0 534Q93 523 171 551L240 640H0Z M1200 550Q1124 548 1055 589L992 640H1200Z" style="fill:var(--edge)"/>
 <g id="piers" fill="#13272d" stroke="#66909a" stroke-width="1" stroke-opacity=".45"></g>
 <path d="M-24 398Q293 420 583 376T1224 328" fill="none" stroke="#081b22" stroke-width="15"/><path d="M-24 395Q293 417 583 373T1224 325" fill="none" stroke="#779aa3" stroke-width="4"/>
 <g stroke="#96b3b8" fill="none" stroke-width="4"><path d="M542 404l11-118 12 2 9 113m-24-92 20 0M838 377l11-116 13 1 9 112m-23-90 19 0"/></g><g stroke="#a7c5c6" opacity=".65" stroke-width="1.15"><path d="M559 292L456 389m103-97-68 93m68-93 94 69m-94-69 58 75m238-103-106 86m106-86-67 80m67-80 100 70m-100-70 63 73"/></g>
 <g id="bulbs"></g>
+<g id="night-traffic"><g id="coastal-traffic"></g></g>
 <g stroke="#7ba4aa" opacity=".45" fill="none"><path d="M122 555q60-8 131 0m486-18 179-4m-384 40 118 2m245 20 92-4"/></g>
-</svg>
-<canvas id="spark" aria-hidden="true"></canvas><div class="copy"><p class="eyebrow">ZHUHAI · AFTER DARK</p><h1>美丽的夜空</h1><p>停好车，借一片海给今晚。</p></div><div class="greeting"><span id="message">2027 新年快乐</span><small>从珠海，送往你在的地方</small></div><div class="legend">珠海海岸 · <span id="moon-label">当日月相</span></div><button id="scene-hit" class="scene-hit" type="button" aria-label="依次点亮大桥和放烟花"></button>
+<g id="zhWeatherRain" aria-hidden="true"><defs><pattern id="zhRainA" width="1260" height="180" patternUnits="userSpaceOnUse" stroke="#c9e8ff" stroke-width="1.3" opacity=".42"><path d="M1201 89l-4 15"/><path d="M-6 79l-4 22"/><path d="M589 41l-4 23"/><path d="M329 37l-4 15"/><path d="M801 89l-4 17"/><path d="M870 157l-4 24"/><path d="M932 127l-4 19"/><path d="M364 156l-4 21"/><path d="M1066 64l-4 13"/><path d="M660 159l-4 15"/><path d="M723 172l-4 17"/><path d="M793 136l-4 27"/><path d="M1045 96l-4 21"/><path d="M1061 178l-4 15"/><path d="M1152 107l-4 23"/><path d="M585 67l-4 16"/><path d="M216 141l-4 27"/><path d="M790 91l-4 12"/><path d="M1112 48l-4 18"/><path d="M107 156l-4 17"/><path d="M645 108l-4 26"/><path d="M1185 129l-4 17"/><path d="M56 19l-4 14"/><path d="M718 146l-4 21"/><path d="M538 168l-4 19"/><path d="M736 105l-4 21"/><path d="M159 28l-4 15"/><path d="M997 42l-4 25"/><path d="M686 22l-4 19"/><path d="M79 73l-4 18"/><path d="M471 30l-4 23"/><path d="M371 179l-4 18"/><path d="M543 71l-4 15"/><path d="M988 175l-4 27"/><path d="M9 153l-4 17"/><path d="M283 53l-4 13"/><path d="M892 82l-4 19"/><path d="M705 89l-4 23"/><path d="M20 48l-4 22"/><path d="M784 86l-4 15"/><path d="M465 62l-4 20"/><path d="M165 71l-4 14"/><path d="M429 9l-4 13"/><path d="M1141 22l-4 23"/><path d="M177 174l-4 22"/><path d="M896 113l-4 27"/><path d="M966 44l-4 27"/><path d="M-6 6l-4 16"/><path d="M608 115l-4 17"/><path d="M370 145l-4 19"/><path d="M134 179l-4 12"/><path d="M731 53l-4 24"/></pattern><pattern id="zhRainB" width="1260" height="180" patternUnits="userSpaceOnUse" stroke="#d4ecff" stroke-width=".75" opacity=".32"><path d="M1218 174l-4 13"/><path d="M843 23l-4 26"/><path d="M911 130l-4 14"/><path d="M767 14l-4 23"/><path d="M1248 154l-4 26"/><path d="M1079 144l-4 15"/><path d="M369 178l-4 12"/><path d="M198 134l-4 14"/><path d="M39 122l-4 27"/><path d="M859 129l-4 20"/><path d="M565 142l-4 26"/><path d="M640 24l-4 27"/><path d="M1042 45l-4 20"/><path d="M416 96l-4 23"/><path d="M592 85l-4 12"/><path d="M679 53l-4 27"/><path d="M514 150l-4 25"/><path d="M804 117l-4 25"/><path d="M1063 82l-4 22"/><path d="M144 156l-4 12"/><path d="M501 16l-4 21"/><path d="M859 97l-4 27"/><path d="M958 65l-4 25"/><path d="M719 160l-4 22"/><path d="M1195 10l-4 14"/><path d="M969 3l-4 27"/><path d="M760 121l-4 16"/><path d="M909 47l-4 20"/><path d="M661 109l-4 18"/><path d="M200 139l-4 20"/><path d="M364 71l-4 19"/><path d="M811 154l-4 13"/><path d="M1153 40l-4 13"/><path d="M814 31l-4 13"/><path d="M944 13l-4 13"/><path d="M634 118l-4 27"/><path d="M114 77l-4 17"/><path d="M677 45l-4 17"/><path d="M-5 141l-4 26"/><path d="M897 74l-4 18"/><path d="M660 136l-4 20"/><path d="M733 117l-4 17"/><path d="M768 111l-4 27"/><path d="M701 80l-4 18"/><path d="M717 75l-4 15"/><path d="M981 86l-4 26"/><path d="M788 151l-4 17"/><path d="M368 33l-4 22"/><path d="M255 100l-4 22"/><path d="M230 25l-4 24"/><path d="M362 141l-4 24"/><path d="M817 72l-4 25"/><path d="M376 179l-4 13"/><path d="M248 85l-4 18"/><path d="M208 150l-4 14"/><path d="M578 94l-4 15"/><path d="M162 20l-4 22"/><path d="M1250 154l-4 13"/><path d="M1192 49l-4 18"/><path d="M984 48l-4 15"/><path d="M327 129l-4 26"/><path d="M-4 171l-4 24"/><path d="M1116 41l-4 17"/><path d="M1016 138l-4 20"/><path d="M156 143l-4 19"/><path d="M383 33l-4 18"/></pattern></defs><path class="zhRainFall" d="M0-180h1260v820H0Z" fill="url(#zhRainA)"/><path class="zhRainFall zhRainFast" d="M0-180h1260v820H0Z" fill="url(#zhRainB)"/><g class="zhRainRipples" fill="none" stroke="#cbe5f1" stroke-width=".85" opacity=".65"><ellipse cx="613" cy="456" rx="7" ry="2" style="animation-delay:-1.06s"/><ellipse cx="969" cy="503" rx="10" ry="2" style="animation-delay:-2.01s"/><ellipse cx="507" cy="499" rx="9" ry="2" style="animation-delay:-2.40s"/><ellipse cx="832" cy="607" rx="8" ry="2" style="animation-delay:-2.17s"/><ellipse cx="164" cy="589" rx="10" ry="2" style="animation-delay:-1.51s"/><ellipse cx="1088" cy="457" rx="11" ry="2" style="animation-delay:-1.63s"/><ellipse cx="202" cy="587" rx="5" ry="2" style="animation-delay:-1.27s"/><ellipse cx="36" cy="480" rx="10" ry="2" style="animation-delay:-1.62s"/><ellipse cx="718" cy="489" rx="6" ry="2" style="animation-delay:-1.23s"/><ellipse cx="1029" cy="583" rx="6" ry="2" style="animation-delay:-0.39s"/><ellipse cx="492" cy="608" rx="7" ry="2" style="animation-delay:-1.79s"/><ellipse cx="154" cy="619" rx="12" ry="2" style="animation-delay:-0.74s"/><ellipse cx="771" cy="573" rx="6" ry="2" style="animation-delay:-2.38s"/><ellipse cx="440" cy="551" rx="10" ry="2" style="animation-delay:-2.03s"/><ellipse cx="869" cy="561" rx="8" ry="2" style="animation-delay:-0.57s"/><ellipse cx="430" cy="466" rx="9" ry="2" style="animation-delay:-1.20s"/><ellipse cx="1113" cy="507" rx="11" ry="2" style="animation-delay:-1.08s"/><ellipse cx="1051" cy="627" rx="12" ry="2" style="animation-delay:-1.48s"/></g></g></svg><a id="zhWeatherTag" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" aria-label="天气数据来源：Open-Meteo" title="Open-Meteo 当前天气模型估算，非气象站实测">珠海天气 · 正在更新</a>
+<canvas id="spark" aria-hidden="true"></canvas><div class="copy"><p class="eyebrow"><span id="coastal-kicker">ZHUHAI · AFTER DARK</span></p><h1>美丽的夜空</h1><p><span id="coastal-caption">停好车，借一片海给今晚。</span></p></div><div class="greeting"><span id="message">2027 新年快乐</span><small>从珠海，送往你在的地方</small></div><div class="legend">珠海海岸 · <span id="beijing-clock"></span><span id="moon-label">当日月相</span></div><button id="scene-hit" class="scene-hit" type="button" aria-label="依次点亮大桥和放烟花"></button>
 </section><div class="bar"><div class="actions"><button id="bridge" class="action main">点亮大桥</button><button id="fire" class="action">海上烟花</button></div><div class="utilities"><button id="personal" class="quiet" aria-expanded="false" aria-controls="editor">换祝福</button><button id="full" class="quiet">全屏</button><button id="reset" class="quiet">重来</button></div></div>
 <p id="status" class="status-line" role="status">轻点画面：先点亮大桥，再放烟花。</p>
 <section id="editor" class="editor" hidden><label for="wish">屏幕上的祝福（仅在此页面显示）</label><input id="wish" maxlength="22" value="2027 新年快乐"><div class="colors"><button class="quiet color" data-color="gold" aria-pressed="true">暖金</button><button class="quiet color" data-color="pink" aria-pressed="false">玫瑰</button><button class="quiet color" data-color="blue" aria-pressed="false">冰蓝</button></div></section></main>
@@ -67,7 +151,7 @@ updateMoon(); setInterval(updateMoon,20*60*1000);
 d.addEventListener('visibilitychange',function(){if(!d.hidden)updateMoon()});
 var meteorLanes=[[724,86,198],[1045,105,172],[780,186,153]],meteorIndex=0;
 function meteor(){
-  if(reduced||d.hidden||scene.classList.contains('playing')||scene.classList.contains('show-greeting'))return;
+  if(reduced||d.hidden||scene.dataset.time!=='night'||scene.classList.contains('playing')||scene.classList.contains('show-greeting'))return;
   var v=meteorLanes[meteorIndex++%meteorLanes.length],
       tail=svg('path','meteors',{d:'M-64 -29Q-37 -15 0 0',stroke:'#d2f1ff','stroke-width':'1.5','stroke-linecap':'round'}),
       core=svg('circle','meteors',{r:'2.35',fill:'#fff5d9'}), startAt=null;
@@ -88,6 +172,79 @@ for(i=0;i<14;i++){x=50+i*84;y=bridgeY(x);svg('path','piers',{d:'M'+(x-3)+' '+y+'
 function bez(a,b,c,d,t){var u=1-t;return u*u*u*a+3*u*u*t*b+3*u*t*t*c+t*t*t*d}
 for(i=0;i<68;i++){var q=i/67*2, t=q<1?q:q-1; if(q<1){x=bez(-24,293,486,583,t);y=bez(395,417,388,373,t)}else{x=bez(583,680,1010,1224,t);y=bez(373,358,322,325,t)}
 var e=svg('circle','bulbs',{cx:x,cy:y-5,r:2.1,fill:'#617a7c',opacity:.22});lights.push(e)}
+
+// Solar elevation from the day of year, equation of time and local hour angle.
+// Beijing time is computed from UTC, independently of the viewer's time zone.
+function zhuhaiSun(ms){
+  var clock=new Date(ms+28800000), y=clock.getUTCFullYear(), m=clock.getUTCMonth(), date=clock.getUTCDate();
+  var doy=1+(Date.UTC(y,m,date)-Date.UTC(y,0,1))/86400000;
+  var hh=clock.getUTCHours(), mm=clock.getUTCMinutes(), hours=hh+mm/60+clock.getUTCSeconds()/3600;
+  var g=2*Math.PI/365*(doy-1+(hours-12)/24), r=Math.PI/180;
+  var eq=229.18*(.000075+.001868*Math.cos(g)-.032077*Math.sin(g)-.014615*Math.cos(2*g)-.040849*Math.sin(2*g));
+  var dec=.006918-.399912*Math.cos(g)+.070257*Math.sin(g)-.006758*Math.cos(2*g)+.000907*Math.sin(2*g)-.002697*Math.cos(3*g)+.00148*Math.sin(3*g);
+  var angle=((hours*60+eq+4*(113.5767-120)+1440)%1440)/4-180, lat=22.2707*r;
+  var elevation=Math.asin(Math.sin(lat)*Math.sin(dec)+Math.cos(lat)*Math.cos(dec)*Math.cos(angle*r))/r;
+  return {elevation:elevation,angle:angle,hh:hh,mm:mm};
+}
+function coastalNow(){
+  try{
+    var raw=new URLSearchParams(location.search).get('preview');
+    if(raw&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(raw)){
+      var stamp=Date.parse(raw+'+08:00');if(Number.isFinite(stamp))return stamp;
+    }
+  }catch(e){}
+  return Date.now();
+}
+function isCoastalPreview(){try{return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(new URLSearchParams(location.search).get('preview')||'')&&Number.isFinite(Date.parse(new URLSearchParams(location.search).get('preview')+'+08:00'))}catch(e){return false}}
+var sceneColors={
+  day:['#387da9','#78bace','#ebdec0','#83b3b6','#4a889b','#214e68'],
+  dawn:['#36547c','#ab8fa2','#ffe09e','#bcaeae','#716d81','#2d435d'],
+  dusk:['#374b76','#b77f98','#ffc984','#b08887','#5e627b','#263952'],
+  night:['#071323','#103347','#715b60','#254957','#102f3c','#06131e']
+};
+var colorKeys=['sky-top','sky-mid','sky-horizon','sea-top','sea-mid','sea-deep'];
+function interpolateColor(a,b,f){
+  var x=parseInt(a.slice(1),16),y=parseInt(b.slice(1),16);
+  return 'rgb('+[16,8,0].map(function(shift){var q=(x>>shift)&255;return Math.round(q+(((y>>shift)&255)-q)*f)}).join(',')+')';
+}
+function clamp(x,a,b){return Math.min(b,Math.max(a,x))}
+function coastalClock(now){
+  var sun=zhuhaiSun(now||coastalNow()), el=sun.elevation, phase=el>=0?'day':el>=-7?'twilight':'night';
+  var dawn=sun.angle<0, glow=sceneColors[dawn?'dawn':'dusk'];
+  var colors=el>=0?glow:sceneColors.night, next=el>=0?sceneColors.day:glow;
+  var blend=el>=0?clamp(el/18,0,1):clamp((el+11)/11,0,1);
+  colorKeys.forEach(function(k,i){scene.style.setProperty('--'+k,interpolateColor(colors[i],next[i],blend))});
+  // Update without replacing classes added by the weather layer.
+  scene.classList.toggle('daylight',phase==='day');scene.classList.toggle('twilight',phase==='twilight');scene.classList.toggle('night',phase==='night');
+  scene.dataset.time=phase;
+  var bounds=scene.getBoundingClientRect(), scale=Math.max(bounds.width/1200,bounds.height/640,0.001);
+  var side=clamp(bounds.width/(2*scale)-54,45,530), x=600+clamp(sun.angle/102,-1,1)*side;
+  var sy=clamp(416-Math.max(-12,el)*3.86,63,455);
+  by('sun-body').setAttribute('transform','translate('+x.toFixed(1)+' '+sy.toFixed(1)+')');
+  by('sun-reflection').setAttribute('transform','translate('+x.toFixed(1)+' 0)');
+  scene.style.setProperty('--sun-exposure',clamp((el+2)/3,0,1));
+  by('coastal-kicker').textContent='ZHUHAI · '+(phase==='day'?'DAYLIGHT':phase==='night'?'AFTER DARK':dawn?'FIRST LIGHT':'BLUE HOUR');
+  by('coastal-caption').textContent=phase==='day'?'看海、看船，也看看时间怎么经过。':phase==='twilight'?'等海面收下今天最后一抹光。':'停好车，借一片海给今晚。';
+  if (phase==='twilight'&&dawn) by('coastal-caption').textContent='天快亮了，海先醒过来。';
+  by('beijing-clock').textContent=('0'+sun.hh).slice(-2)+':'+('0'+sun.mm).slice(-2)+' 北京时间'+(isCoastalPreview()?'（预览）':'')+(phase==='day'?'':' · ');
+}
+var details=91591;
+function detailRand(){details=(details*1664525+1013904223)>>>0;return details/4294967296}
+for(i=0;i<140;i++){
+ var a=detailRand()*Math.PI*2, rr=Math.sqrt(detailRand())*40;
+ svg('circle','moon-dust',{cx:(Math.cos(a)*rr).toFixed(2),cy:(Math.sin(a)*rr).toFixed(2),r:(.19+detailRand()*.8).toFixed(2),fill:detailRand()<.4?'#fff9dd':'#57677f',opacity:(.12+detailRand()*.27).toFixed(2)});
+}
+for(i=0;i<38;i++){
+ var yy=429+i*3.4, cx=(detailRand()-.5)*(23+i*2.8), length=(2+detailRand()*11)*(1+i/21);
+ svg('path','sun-glints',{d:'M'+(cx-length*.5).toFixed(1)+' '+yy.toFixed(1)+'h'+length.toFixed(1),'stroke-width':yy<456?.85:1.25,opacity:(.16+detailRand()*.31).toFixed(2)});
+}
+for(i=0;i<8;i++){
+ var car=svg('g','coastal-traffic',{class:i%2?'reverse':'',style:'--dur:'+(23+i*2.9)+'s;--wait:-'+(6+i*3.7)+'s;--still:'+(13+i*11)+'%'});
+ car.innerHTML='<path d="M-9 0H-1" stroke="'+(i%2?'#ff6253':'#ffd994')+'" stroke-opacity=".42" stroke-width="3.7" stroke-linecap="round"/><path d="M-4 0H1" stroke="'+(i%2?'#ffb1a0':'#fff6dc')+'" stroke-width="1.75" stroke-linecap="round"/>';
+}
+coastalClock();setInterval(function(){coastalClock()},30000);
+window.addEventListener('resize',function(){coastalClock()});
+d.addEventListener('visibilitychange',function(){if(!d.hidden)coastalClock()});
 function status(s){by('status').textContent=s}
 function size(){var b=scene.getBoundingClientRect();w=b.width||1;h=b.height||1;dpr=Math.min(window.devicePixelRatio||1,1.5);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);if(ctx)ctx.setTransform(dpr,0,0,dpr,0,0)}
 function bridge(){lit=true;clearTimeout(animationTimer);by('bridge').textContent='再点亮一次';lights.forEach(function(e){e.setAttribute('fill','#617a7c');e.setAttribute('opacity','.22');e.setAttribute('r','2.1')});var j=0;function step(){for(var k=0;k<(reduced?lights.length:5)&&j<lights.length;k++,j++){lights[j].setAttribute('fill',palettes[theme][0]);lights[j].setAttribute('opacity','1');lights[j].setAttribute('r','2.7')}if(j<lights.length)animationTimer=setTimeout(step,40)}step();status('桥灯亮了。再点一下海面，放烟花。')}
@@ -171,5 +328,59 @@ Array.prototype.forEach.call(d.querySelectorAll('.color'),function(b){b.onclick=
 function nofull(){status('这个窗口不支持全屏，普通模式也能玩。')}
 by('full').onclick=function(){try{if(d.fullscreenElement){d.exitFullscreen();return}var el=d.documentElement,fn=el.requestFullscreen||el.webkitRequestFullscreen;if(!fn){nofull();return}var p=fn.call(el);if(p&&p.catch)p.catch(nofull)}catch(e){nofull()}};
 d.addEventListener('fullscreenchange',function(){by('full').textContent=d.fullscreenElement?'退出全屏':'全屏';size()});window.addEventListener('resize',size);size();
+})();
+</script><script id="zh-weather-js">
+(()=>{
+const scene=document.getElementById('scene'),tag=document.getElementById('zhWeatherTag');
+const endpoint='https://api.open-meteo.com/v1/forecast?latitude=22.27&longitude=113.58&current=weather_code,cloud_cover,precipitation&timezone=Asia%2FShanghai';
+const preview=new URLSearchParams(location.hash.slice(1)).get('weather');
+const previews={rain:['rain','降雨'],cloud:['cloudy','多云'],overcast:['overcast','阴'],clear:['clear','晴'],unavailable:['unavailable','暂不可用']};
+if(Object.prototype.hasOwnProperty.call(previews,preview)){
+ const [effect,label]=previews[preview];
+ scene.dataset.weather=effect;
+ tag.textContent='天气预览 · '+label;
+ return;
+}
+const rainCodes=new Set([51,53,55,56,57,61,63,65,66,67,80,81,82,95,96,99]);
+const snowCodes=new Set([71,73,75,77,85,86]);
+let closed=false,lastPoll=0;
+function weather(c){
+ const w=c?.weather_code,cloud=c?.cloud_cover,mm=c?.precipitation;
+ if(!Number.isInteger(w)||!Number.isFinite(cloud)||cloud<0||cloud>100||!Number.isFinite(mm)||mm<0||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(c?.time||''))throw Error('Invalid weather data');
+ if(rainCodes.has(w)||mm>0&&!snowCodes.has(w))return ['rain',w>=95?'雷雨':'降雨'];
+ if(w===45||w===48)return ['overcast','雾'];
+ if(snowCodes.has(w))return ['overcast','降雪'];
+ if(w===3||cloud>=85)return ['overcast','阴'];
+ if(w===2||cloud>=35)return ['cloudy','多云'];
+ if(w===1||cloud>=15)return ['cloudy','少云'];
+ return ['clear','晴'];
+}
+async function refresh(){
+ if(closed||document.hidden)return;
+ closed=true;
+ lastPoll=Date.now();
+ const ctrl=new AbortController();
+ const timeout=setTimeout(()=>ctrl.abort(),6500);
+ try{
+  const response=await fetch(endpoint,{signal:ctrl.signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
+  if(!response.ok)throw Error('Weather unavailable');
+  const {current}=await response.json(),[effect,label]=weather(current);
+  const age=Date.now()-Date.parse(current.time+'+08:00');
+  if(!Number.isFinite(age)||age>7200000||age< -1800000)throw Error('Stale weather');
+  scene.dataset.weather=effect;
+  tag.textContent='珠海 · '+label+' · '+current.time.slice(11)+' · 模型估算';
+ }catch{
+  scene.dataset.weather='unavailable';
+  tag.textContent='珠海天气 · 暂不可用';
+ }finally{
+  clearTimeout(timeout);
+  closed=false;
+ }
+}
+scene.dataset.weather='loading';
+setInterval(refresh,15*60*1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-lastPoll>15*60*1000)refresh()});
+window.addEventListener('online',refresh);
+refresh();
 })();
 </script></body></html>
