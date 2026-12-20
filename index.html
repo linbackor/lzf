@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="驻车之后，点亮大桥，在海面放一场烟花。"><meta name="color-scheme" content="dark"><meta name="scene-version" content="3"><title>美丽的夜空</title>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="驻车之后，点亮大桥，在海面放一场烟花。"><meta name="color-scheme" content="dark"><meta name="scene-version" content="4"><title>美丽的夜空</title>
 <style>
 :root{color-scheme:dark;--ink:#f3f0e6;--muted:#9aafbe;--gold:#f6d795;--accent:#f6d795}*{box-sizing:border-box}body{margin:0;background:#071017;color:var(--ink);font:16px system-ui,"PingFang SC","Microsoft YaHei",sans-serif}button,input{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.shell{width:min(100%,1600px);margin:auto;padding:18px 24px}.top,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.top{margin-bottom:14px}.brand{font-size:14px;letter-spacing:.16em;display:flex;align-items:center;gap:10px}.dot{width:8px;height:8px;border-radius:50%;background:#82d9b7;box-shadow:0 0 14px #68cfab}.park{border:1px solid #2c4c48;border-radius:20px;color:#a9d6c8;padding:6px 11px;font-size:12px}.scene{position:relative;height:clamp(300px,calc(100dvh - 190px),760px);min-height:290px;overflow:hidden;isolation:isolate;border:1px solid #304250;border-radius:24px;background:#0c2333;box-shadow:0 22px 60px #0007}.scene>svg,.scene>canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.scene>svg{object-fit:cover}.scene>canvas{z-index:2}.playing .copy{opacity:.12;transition:opacity 450ms}.playing .greeting{opacity:0}.copy{position:absolute;z-index:3;left:clamp(19px,5%,80px);top:13%;pointer-events:none}.eyebrow{margin:0 0 12px;font-size:12px;letter-spacing:.22em;color:#e7ce92}.copy h1{font-size:clamp(42px,7.4vw,106px);font-weight:600;line-height:1;letter-spacing:.06em;margin:0 0 16px;text-shadow:0 4px 32px #0009}.copy p:last-child{margin:0;color:#bbd0db;letter-spacing:.03em;font-size:clamp(13px,2vw,20px)}.legend{position:absolute;right:4%;bottom:7%;font-size:11px;letter-spacing:.18em;color:#a2c1ca;z-index:3;pointer-events:none}.scene-hit{position:absolute;inset:0;background:transparent;border:0;z-index:4}.scene-hit:focus-visible{outline-offset:-5px}.greeting{position:absolute;left:5%;right:5%;top:51%;z-index:3;text-align:center;pointer-events:none;opacity:0;transform:translateY(10px);transition:opacity 600ms,transform 600ms;letter-spacing:.08em;color:#fff0be;font-size:clamp(23px,5.5vw,74px);font-weight:700;text-shadow:0 2px 12px #031422,0 0 30px #eb985ead;overflow-wrap:anywhere}.greeting small{display:block;margin-top:12px;font-size:13px;letter-spacing:.25em}.show-greeting .greeting{opacity:1;transform:none}.show-greeting .copy{opacity:.22;transition:opacity .4s}.bar{margin-top:14px}.actions,.utilities{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.action,.quiet{min-height:45px;border-radius:13px;padding:9px 16px;border:1px solid #365263;background:#142833}.action.main{background:var(--gold);color:#19212a;font-weight:700;border-color:var(--gold)}.action:active,.quiet:active{transform:translateY(1px)}.quiet{color:#bccdd6;background:transparent;font-size:13px}.status-line{font-size:12px;color:var(--muted);margin:10px 0 0}.editor{padding:14px;margin-top:12px;background:#102431;border-radius:12px;border:1px solid #345263}.editor label{display:block;color:#ccd9df;margin-bottom:6px}.editor input{background:#06131e;color:white;border:1px solid #54717d;border-radius:8px;padding:10px;min-height:44px;width:min(100%,390px);margin-bottom:8px}.colors{display:flex;gap:8px;flex-wrap:wrap}.colors button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}[hidden]{display:none!important}
-@media(max-width:600px){.shell{padding:12px}.scene{height:52dvh;min-height:310px;border-radius:18px}.copy{top:14%}.legend{font-size:9px;bottom:5%}.bar{gap:8px}.action,.quiet{padding-inline:12px}.copy h1{font-size:clamp(40px,12vw,64px)}}
+@media(max-width:600px){#moon-face{transform:translate(758px,224px)}.shell{padding:12px}.scene{height:52dvh;min-height:310px;border-radius:18px}.copy{top:14%}.legend{font-size:9px;bottom:5%}.bar{gap:8px}.action,.quiet{padding-inline:12px}.copy h1{font-size:clamp(40px,12vw,64px)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body><main class="shell"><header class="top"><div class="brand"><span class="dot"></span> 美丽的夜空</div><span class="park">仅限安全驻车后体验</span></header>
 <section class="scene" id="scene" aria-label="珠海海面与跨海大桥插画">
@@ -10,8 +10,8 @@
 <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#071323"/><stop offset=".69" stop-color="#103347"/><stop offset="1" stop-color="#715b60"/></linearGradient>
 <linearGradient id="water" x2="0" y2="1"><stop stop-color="#254957"/><stop offset=".38" stop-color="#102f3c"/><stop offset="1" stop-color="#06131e"/></linearGradient><radialGradient id="halo"><stop stop-color="#ffd9a3" stop-opacity=".5"/><stop offset="1" stop-color="#ffd9a3" stop-opacity="0"/></radialGradient>
 </defs>
-<rect width="1200" height="440" fill="url(#sky)"/><ellipse cx="915" cy="204" rx="188" ry="168" fill="url(#halo)" opacity=".37"/><circle cx="918" cy="159" r="41" fill="#f7deb0"/><circle cx="931" cy="149" r="40" fill="#263a49" opacity=".57"/>
-<g id="stars"></g>
+<rect width="1200" height="440" fill="url(#sky)"/><ellipse cx="915" cy="204" rx="188" ry="168" fill="url(#halo)" opacity=".37"/><g id="moon-face" transform="translate(918 159)"><circle r="41" fill="#21394a" stroke="#afc0c4" stroke-opacity=".26"/><path id="moon-lit" fill="#f7deb0"/></g>
+<g id="stars"></g><g id="meteors" fill="none" aria-hidden="true"></g>
 <path d="M0 404L80 377 141 381 218 346 301 361 361 346 448 385 504 375 570 395 630 376 709 381 785 354 808 362 886 373 929 367 991 380 1058 345 1134 361 1200 350V443H0Z" fill="#183342"/>
 <path d="M0 427L104 400 158 405 240 379 306 392 388 388 473 418 585 394 645 409 715 407 785 420 867 405 946 412 995 383 1034 390 1109 377 1200 393V450H0Z" fill="#102831"/>
 <rect y="423" width="1200" height="217" fill="url(#water)"/><g id="waves"></g>
@@ -22,7 +22,7 @@
 <g id="bulbs"></g>
 <g stroke="#7ba4aa" opacity=".45" fill="none"><path d="M122 555q60-8 131 0m486-18 179-4m-384 40 118 2m245 20 92-4"/></g>
 </svg>
-<canvas id="spark" aria-hidden="true"></canvas><div class="copy"><p class="eyebrow">ZHUHAI · AFTER DARK</p><h1>美丽的夜空</h1><p>停好车，借一片海给今晚。</p></div><div class="greeting"><span id="message">2027 新年快乐</span><small>从珠海，送往你在的地方</small></div><div class="legend">珠海海岸 · 原创插画</div><button id="scene-hit" class="scene-hit" type="button" aria-label="依次点亮大桥和放烟花"></button>
+<canvas id="spark" aria-hidden="true"></canvas><div class="copy"><p class="eyebrow">ZHUHAI · AFTER DARK</p><h1>美丽的夜空</h1><p>停好车，借一片海给今晚。</p></div><div class="greeting"><span id="message">2027 新年快乐</span><small>从珠海，送往你在的地方</small></div><div class="legend">珠海海岸 · <span id="moon-label">当日月相</span></div><button id="scene-hit" class="scene-hit" type="button" aria-label="依次点亮大桥和放烟花"></button>
 </section><div class="bar"><div class="actions"><button id="bridge" class="action main">点亮大桥</button><button id="fire" class="action">海上烟花</button></div><div class="utilities"><button id="personal" class="quiet" aria-expanded="false" aria-controls="editor">换祝福</button><button id="full" class="quiet">全屏</button><button id="reset" class="quiet">重来</button></div></div>
 <p id="status" class="status-line" role="status">轻点画面：先点亮大桥，再放烟花。</p>
 <section id="editor" class="editor" hidden><label for="wish">屏幕上的祝福（仅在此页面显示）</label><input id="wish" maxlength="22" value="2027 新年快乐"><div class="colors"><button class="quiet color" data-color="gold" aria-pressed="true">暖金</button><button class="quiet color" data-color="pink" aria-pressed="false">玫瑰</button><button class="quiet color" data-color="blue" aria-pressed="false">冰蓝</button></div></section></main>
@@ -35,6 +35,53 @@ function rand(){randSeed=(randSeed*1664525+1013904223)>>>0;return randSeed/42949
 function svg(tag,group,attrs){var e=d.createElementNS(ns,tag);Object.keys(attrs).forEach(function(k){e.setAttribute(k,attrs[k])});by(group).appendChild(e);return e}
 for(var i=0;i<130;i++){var x=rand()*1200,y=22+rand()*306,r=rand();svg('circle','stars',{cx:x,cy:y,r:r>.94?1.8:.45+r,fill:r>.65?'#ffe6b8':'#badae9',opacity:.15+rand()*.6})}
 for(i=0;i<110;i++){x=rand()*1200;y=429+rand()*203;var len=4+rand()*((y-423)*.45);svg('path','waves',{d:'M'+x+' '+y+'h'+len,stroke:i%5===0?'#d6ad86':'#71a6af','stroke-width':i%7===0?1.3:.65,opacity:.04+rand()*.22})}
+// US Naval Observatory UTC phase landmarks: https://aa.usno.navy.mil/data/MoonPhases
+var phaseTable=[[29457243,2],[29467668,3],[29479432,0],[29490047,1],[29499729,2],[29510683,3],[29522161,0],[29532267,1],[29542298,2],[29553698,3],[29564723,0],[29574438,1],[29584932,2],[29596611,3],[29607112,0],[29616632,1],[29627603,2],[29639350,3],[29649361,0],[29658911,1],[29670285,2],[29681880,3],[29691534,0],[29701315,1],[29712956,2],[29724209,3],[29733703,0],[29743865,1],[29755596,2],[29766381,3],[29775937,0],[29786566,1],[29798178,2],[29808471,3],[29818287,0],[29829404,1],[29840689,2],[29850565,3],[29860790,0],[29872332,1],[29883132,2],[29892748,3],[29903462,0],[29915268,1],[29925533,2],[29935088,3],[29946292,0],[29958102,1],[29967928,2],[29977619,3],[29989224,0],[30000754,1],[30010337,2],[30020335,3],[30032156,0],[30043198,1],[30052763,2],[30063196,3],[30074969,0],[30085465,1],[30095204,2],[30106134,3],[30117591,0],[30127616,1],[30137667,2],[30149058,3],[30160018,0],[30169724,1],[30180179,2],[30191878,3],[30202300,0],[30211856,1],[30222764,2],[30234534,3],[30244502,0],[30254079,1],[30265425,2],[30277015,3],[30286685,0],[30296454,1],[30308129,2],[30319347,3],[30328901,0],[30339031,1],[30350823,2],[30361580,3],[30371196,0],[30381827,1],[30393467,2],[30403769,3],[30413616,0],[30424800,1],[30436046,2],[30445968,3],[30456204,0],[30467842,1],[30478569,2],[30488231,3],[30498972,0],[30510820,1],[30521043,2],[30530606,3],[30541872,0],[30553630,1],[30563464,2],[30573128,3],[30584797,0],[30596222,1],[30605826,2],[30615803,3],[30627631,0],[30638595,1],[30648146,2],[30658597,3],[30670307,0],[30680786,1],[30690469,2],[30701443,3],[30712816,0],[30722856,1],[30732849,2],[30744267,3],[30755187,0],[30764890,1],[30775331,2],[30787016,3],[30797462,0],[30806980,1],[30817930,2],[30829665,3],[30839684,0],[30849216,1],[30860627,2],[30872206,3],[30881904,0],[30891670,1],[30903385,2],[30914637,3],[30924177,0],[30934373,1],[30946157,2],[30956966,3],[30966558,0],[30977294,1],[30988900,2],[30999219,3],[31009086,0],[31020345,1],[31031568,2]];
+function lunarPhase(now){
+  var u=now/60000, cycle=29.530588853, n=phaseTable.length;
+  for(var j=1;j<n;j++)if(u>=phaseTable[j-1][0]&&u<=phaseTable[j][0]){
+    var a=phaseTable[j-1],b=phaseTable[j];return (a[1]/4+(u-a[0])/(b[0]-a[0])/4)%1;
+  }
+  var edge=u<phaseTable[0][0]?phaseTable[0]:phaseTable[n-1];
+  return ((edge[1]/4+(u-edge[0])/1440/cycle)%1+1)%1;
+}
+function moonGeometry(phase) {
+  var cos=Math.cos(phase*2*Math.PI), side=phase<=.5?1:-1, radius=41, outer=[],inner=[];
+  for(var j=0;j<=48;j++){
+    var t=Math.PI*j/48, y=-radius*Math.cos(t), edge=radius*Math.sin(t);
+    outer.push((side*edge).toFixed(2)+','+y.toFixed(2));
+    inner.unshift((side*edge*cos).toFixed(2)+','+y.toFixed(2));
+  }
+  return 'M'+outer.join('L')+'L'+inner.join('L')+'Z';
+}
+function updateMoon(){
+  var phase=lunarPhase(Date.now()), pct=Math.round(50*(1-Math.cos(2*Math.PI*phase)));
+  var names=['新月','娥眉月','上弦月','盈凸月','满月','亏凸月','下弦月','残月'];
+  var n=names[Math.round(phase*8)%8];
+  by('moon-lit').setAttribute('d',moonGeometry(phase));
+  by('moon-label').textContent=n+' · '+pct+'%';
+  by('moon-face').setAttribute('aria-label',n);
+  by('moon-label').setAttribute('title','月相由设备时间与天文历表估算，非实时天空照片');
+}
+updateMoon(); setInterval(updateMoon,20*60*1000);
+d.addEventListener('visibilitychange',function(){if(!d.hidden)updateMoon()});
+var meteorLanes=[[724,86,198],[1045,105,172],[780,186,153]],meteorIndex=0;
+function meteor(){
+  if(reduced||d.hidden||scene.classList.contains('playing')||scene.classList.contains('show-greeting'))return;
+  var v=meteorLanes[meteorIndex++%meteorLanes.length],
+      tail=svg('path','meteors',{d:'M-64 -29Q-37 -15 0 0',stroke:'#d2f1ff','stroke-width':'1.5','stroke-linecap':'round'}),
+      core=svg('circle','meteors',{r:'2.35',fill:'#fff5d9'}), startAt=null;
+  function fly(now){
+    if(startAt===null)startAt=now;
+    var t=Math.min(1,(now-startAt)/900), x=v[0]-v[2]+v[2]*t, y=v[1]+v[2]*t*.43;
+    var opacity=Math.sin(t*Math.PI)*.92;tail.setAttribute('transform','translate('+x+' '+y+')');
+    tail.setAttribute('opacity',opacity*.60);core.setAttribute('cx',x);core.setAttribute('cy',y);core.setAttribute('opacity',opacity);
+    if(t<1&&!d.hidden)requestAnimationFrame(fly);else{tail.remove();core.remove()}
+  }
+  requestAnimationFrame(fly);
+}
+if(!reduced){[1150,3650,7750].forEach(function(delay){setTimeout(meteor,delay)});setInterval(meteor,15800)}
+
 function bridgeY(x){return 399+12*Math.sin(x/148)-.000045*x*x}
 for(i=0;i<14;i++){x=50+i*84;y=bridgeY(x);svg('path','piers',{d:'M'+(x-3)+' '+y+'h6v'+(452-y)+'h-6Z',opacity:.8})}
 // Sample the same Bézier segments as the visible bridge deck.
