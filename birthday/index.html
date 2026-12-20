@@ -86,15 +86,115 @@ main[data-step="2"] .elsa-cut,main[data-step="3"] .elsa-cut{animation:soft-greet
 @media(max-width:520px){.elsa-cut .frost-frame{height:120px}}
 @media(prefers-reduced-motion:reduce){.actor{animation:none!important}}
 
-#note[hidden]{display:none}
-.note .gold-wish{display:block;text-align:center;position:relative;font-weight:800;font-size:clamp(1.8rem,6.5vw,4rem);letter-spacing:.095em;line-height:1.2;margin:0 auto .32em;padding:.12em .05em;color:#ffdb78;isolation:isolate;filter:drop-shadow(0 2px 1px #ad631c) drop-shadow(0 0 10px #f4b85563);text-wrap:balance}
+@font-face{font-family:'Birthday WenKai';src:url('data:font/woff2;base64,d09GMgABAAAAAAngABAAAAAAEAgAAAmKAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGV4aFhw6BmAAZBEICpRgkF8LEgABNgIkAxYEIAWEHAcgFyQYEhvaDCNSk35Ipo7UhT9//v2uclo9tgI12mXJdoi8RwSTTMJ2AGBx5o5HdyxYeYEcmY4AZOsA6PG58hC7apsaNdXyLD3FwwMCPDzj8h9VRzmdNSjktb1O5PW1hbo2J6gdDi6nDcoCHVM0pf+vfY05cKxFUEDZnkARBRogB5hlZlssfmKaKRX/hQMQABS/9DyQoLBnaXoUwgPTfSMQHoyOD0F4JDoehfBodHYcwrND3bMQhkLoo36QYE0DK+iPofwtIA1GxweGevsmxqKzg9MTY+MvdSugMvsANVC0CwNgOAmxBeddcBmBemnEamI1sRqqKVKp0uXzFzb/m+guKHD5hK8ZOri0Y0OdcAw6zO7zFQw09Xvw5Td+mM9LAE3Fw3uLL2u+kMJZUL3U4Z/M3wIgFaMKWKNFGJDre7KEah+Az64ogAL+DxQFJLgKsxJ7tbj6iqu6/uz7ud+cq1rq0Kjaw5H89w8/sjcUq7InxK83pYVXLmMRoHweVpfEYtUaQKgSwH8Aeqn/O5AazJSoHwrA77OfW6Hk9/v9q9ecVlgaHA5K0sHSrdL6sFK7FAodJjVXNq4tWjPW29/XW7S6sP+0vlWbDE17dkc694mZZEzNjiY8apmBB7DYHnKJzijLZrUMKm3tSSB+iini9QTxgCOApQCIRz1q8UNMoTzlkncE2wUu0YE1QE/LEzmxQMger64bcTMgTCx0Za97lK4DW16WNSt4wGvkgUdyMRMrehyYoe7KVtiylkhEeywL8bQjlHj9edSyEE9jTDiv5GbYwQKYahj2PgCChRMwsQBmq4asaUG61y0nWDgBEwtgqm0vyzJ1XZIEpr3reR61dgSz2Wz2bVlLZHggl5tvZ+U6A5ZSVQ1t4o6DBTDVmGmOtA6QSFNHj5VAPFbaZVmIP4NxxHkCC2CqsUvtABZiOrDUsqwhNEBIU7QngXgsjYWu6HElsmNPGbUsxNMOFooeVyK6wMIJCBMLptqPyzLdGSJYhIW5SLCXZc2SFSXL2rP3ndtz30cHpT84xMQiDiz1/NOqS+KvcW9qz3zagGWZDOLhXO6SF70jPXRA6Diyo5+QpjG++4EH/nqVat9fYstBKzFJrQTih7RxC3EHY+I4ApihGja0sO1KRDAHZM7w9AsvpLFIjvakPj7YkLXEjm5gDz1033tMKQ/1PDpQVloouvKWe55x2sZNstFmgqLHcYRS2WwnoT3v4uP1hHLHcXKJDUB2PLoH3T1mMGCu6x6mA9Oe9c6lhGARDqR1l2o4Rw+R0L6nGilZS1Cmvep5NCnm2eC6RNcHCAsFFcsyI2qDxW5qthNteDELdFHL0rhNSRpIyckLThDS1IHaXCanKWiNvIORaZc0GgYwpjRiGRYUOFHmPmBaMOh59MRmYPc/3SD54xuefPYA4rt3x7Aod92kEsci7KTnqXOqJfH/cM9C9W/Vbx19knmSGXjl1NgJz51waqzsRH0SjvtI1YqLzyj4lm99+b9McfF8T8u9289+YuPFbS0rvvovIKn/1F1xD/tf/rNhZfTc8yprtq1d6e86efU9HzJt6U1q/OmxtFT5dseRQtFk/Evm1EY37YryMPupw/K5zD76V2pX5mqrr7fVDHfqakqsVnBGjKs9XulgUP2zVB8ZhgaROu1bayiO+8jHAqkfC9T3REDgWUQBoH1NbukGfs1GrpkWif9GC0OHulHeiX9onjO7gKFkCzbOTB5yA4sBHSRbA9eoO2gox9JSnTCNeJSIyrlWK2QRwZTUzlHE3601lEW/obYCQuKfP4V6pHTJhxpaO2khYqLdtDyAEe/YdCVErx4MDfkdGtoXxVKoCMleWSnJLU3j04sjrOJyOxWWpEaqeTwxT7peErisHkYLty17AAQ0lx4/VgyqgHK26DuVCSxZr9pZIBr3Z1gzL5v+n6ZHf3UjtyoXdAQde2SRL4QhraOCdxifDaeMoI4duqvV2QYzR44HcotVWGMGVcoI4Vw7nj8907lU+1HipusUvta30e8CJ8c2+P6R669gkjAJ83nTdfWR+lgKRa4W+HIQcYtEUZ3Ej1jcQpDVzThbgKDArX9FhS4wi3eoa1UfFcuJEMG7sRFpFTLHukonmyzbtBFZDcMT4z1nlyRMjPrDkEImFljX+DzoX+KdZa8FUg/E417xhl7+OblRaaMdTxN2WgtyBUG+r4nm9/VE/B5DuPC4fS0lE6mQ1hjdvBlrmJourlwM67WYrVN2wgikeyeyseLc6xoEnIWQdgq9JdMYADWDNx5STO9+hYOKe/zAsFbCY1Z0zFhAkMWDTQuwERg+rv9iihFsH5XhkpyIplsWGk2lomUrxWnSN4eBTntziwWmmm3l+8B0yjWMQpdKUDO9hxROVOduENBlG2YtJ0NBM91/ynikWgXk+quYJDcQqCmuW09Vt1n1ye6AYSH4qdXhheROyTFAq08VcSKDgMdQq0uxr/Rtfm4xhWRyVJr3LqpauQoTXaGtgBB88CfRCB7AM+G5PMoOfrYVMIrJWWyCtapEe0nBji0sxoBceXyQEZMI0KfpRVWm2XLjHORmU626ZlYOMC+rS6BWD2LkgduQRHjHssQ+HeEDxdKDh7w0dAVQTEHIGDLlqOI4hEDb6c3qn6kp82+Q8uWI9CdRjT5MmbLc/PwdSXfqUhxEKRn8g0As7zE/I7RDeICpaDBu0ohISAs57qnfj9QUMoh0/2WdgZc5cXqf66WZ/zCUjsZ3jRl1V79+KMpFrqNrE8BnjcXVYtNZgQrL7ISkCpIiJ8DHLcwsehZp7VrslKccw8RhEhX8hvvXD/KgkCtm9vRiqVQci88ZJFoAYGR75raXPzbvTLq2f7lI9P7M+hC//jTz0XfjjykTT6or8QRAynp4BJdYnnhCnuo2pkwsq65QvsREPGMXGEH0zgIV3DNJEw0sMkFSQBH1vKmskgk/aHC+JIkV9guB+oLAnsYXGEK0PDJEdHDEEFPGBkNCCkaGlCIaJNr2FnCzwgphlmmhkkpCCDsI4kRukBX8eLA9PLaMgwpCRHExxhKDLLL4cvYoFjzM0Us5Mwi7WMXfLYqygIMoy3gEbcqimgpqqaWK3JnVQVbHLauMoGzthtMqv8pN3TKh1/LYTaJ4cHklN4saqqih7qPEjf6yyJIpxIbw4sBGMnezWoLbW6OXyaLIz1YXno+3rWKlAhshAlTiZwMX64V87MSXofRZB8WsGh2NTTZRw/K4QI/gL6EWvYvekznxY/FOlpZDKpjuEYWZppc9BplnFwA=') format('woff2');font-weight:400;font-display:swap;unicode-range:U+4E50,U+5FEB,U+65E5,U+6696,U+751F,U+795D}
+#note[hidden],.wish-overlay[hidden]{display:none}
+.wish-overlay{position:fixed;inset:0;z-index:5;display:grid;place-items:center;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at center,#081a2ee0 0%,#081a2eb3 28%,transparent 68%)}
+.wish-overlay:not([hidden]){animation:wish-reveal 3.7s both}
+.gold-wish{display:block;max-width:97vw;text-align:center;padding:.12em .04em .17em;color:#ffdb7d;font-family:'Birthday WenKai','Kaiti SC','KaiTi',STKaiti,serif;font-weight:400;font-size:clamp(2.55rem,9.7vw,7.4rem);letter-spacing:.045em;line-height:1.15;white-space:nowrap;filter:drop-shadow(0 2px 1px #95591e) drop-shadow(0 0 13px #f3b75280)}
+.wish-overlay:not([hidden]) .gold-wish{animation:wish-bloom .84s cubic-bezier(.2,.72,.32,1) both}
 @supports ((background-clip:text) or (-webkit-background-clip:text)){
-.note .gold-wish{background:linear-gradient(180deg,#fff7ca 12%,#ffe693 35%,#ffd066 52%,#f5ab3d 64%,#fff1a4 90%);background-clip:text;-webkit-background-clip:text;color:transparent;text-shadow:none}}
-.note:not([hidden]) .gold-wish{animation:gold-wish-pop .82s cubic-bezier(.18,.73,.27,1) both}
-@keyframes gold-wish-pop{0%{opacity:0;transform:translateY(19px) scale(.60)}55%{opacity:1;transform:translateY(-7px) scale(1.095)}78%{transform:translateY(2px) scale(.985)}100%{opacity:1;transform:none}}
-@media(max-width:420px){.note .gold-wish{letter-spacing:.035em}}
-@media(prefers-reduced-motion:reduce){.note:not([hidden]) .gold-wish{animation:none}}
-</style></head><body><div class="sky" aria-hidden="true"></div><div class="confetti" aria-hidden="true"></div>
+.gold-wish{background:linear-gradient(178deg,#fff6c3 10%,#ffe99b 34%,#f8bc54 62%,#fff0ac 91%);background-clip:text;-webkit-background-clip:text;color:transparent}}
+@keyframes wish-bloom{0%{transform:translateY(16px) scale(.78)}65%{transform:translateY(-3px) scale(1.035)}100%{transform:none}}
+@keyframes wish-reveal{0%{opacity:0}12%,75%{opacity:1}100%{opacity:0}}
+@media(max-width:370px){.gold-wish{font-size:clamp(1.85rem,10.1vw,2.55rem);letter-spacing:.015em}}
+@media(prefers-reduced-motion:reduce){.wish-overlay,.gold-wish{animation:none!important}}
+</style>
+<!-- Embedded text subset: LXGW WenKai TC. Font license follows.
+Copyright 2024 The LXGW WenKai Project Authors (https://github.com/lxgw/LxgwWenkaiTC)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+—————————————————————————————-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+—————————————————————————————-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting — in part or in whole — any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+--></head><body><div class="sky" aria-hidden="true"></div><div class="confetti" aria-hidden="true"></div>
 <main data-step="0"><header><p class="eyebrow">A LITTLE BIRTHDAY MAGIC</p><h1>今天，星星听你的</h1><p class="sub">今晚，三个朋友带着蛋糕和礼物来找你。</p></header>
 <div class="stage"><svg class="art" viewBox="75 62 230 225" role="img" aria-label="粉色圆形蛋糕，上面坐着小小的罗小黑">
 <defs><radialGradient id="warm"><stop stop-color="#ffd293" stop-opacity=".72"/><stop offset="1" stop-color="#ffd293" stop-opacity="0"/></radialGradient><linearGradient id="frost" x2="0%" y2="100%"><stop stop-color="#fff0cc"/><stop offset="1" stop-color="#f1b9a8"/></linearGradient><linearGradient id="cake" x2="0%" y2="100%"><stop stop-color="#e2a0a7"/><stop offset="1" stop-color="#a55b77"/></linearGradient><linearGradient id="ice-dress" x2="0%" y2="100%"><stop stop-color="#dcfaff"/><stop offset=".38" stop-color="#7dcbea"/><stop offset="1" stop-color="#4a65b4"/></linearGradient></defs>
@@ -145,13 +245,14 @@ main[data-step="2"] .elsa-cut,main[data-step="3"] .elsa-cut{animation:soft-greet
 <rect x="104" y="161" width="43" height="36" rx="4" fill="#d9a15d"/><path d="M105 171h40m-21-10v36m0-35c-18-7-8-15 0 0 12-19 18-4 0 0" stroke="#fdf0bf" stroke-width="3" fill="none"/>
 <rect x="47" y="173" width="36" height="24" rx="4" fill="#7caecb"/><path d="M48 179h34m-16-6v24m0-23c-12-5-10-12 0 0 11-12 15-4 0 0" stroke="#e7f9ff" stroke-width="3" fill="none"/>
 </g></svg></figure></div></div>
-<canvas id="fireworks" aria-hidden="true"></canvas><div class="actions"><div id="dialogue" aria-live="polite" role="status"></div><button id="blow" type="button">打开星空礼物</button><div id="note" class="note" hidden tabindex="-1" role="status"><strong class="gold-wish">祝暖暖生日快乐</strong><p>不管长到几岁，开心的事想讲给爸爸听，<br>委屈的时候也随时可以找我。<br>愿你新的一岁，有喜欢做的事，有一起大笑的朋友。</p><button id="again" class="replay" type="button">再许一次愿</button></div><button id="voice" type="button" class="replay" aria-pressed="false">开启角色朗读</button></div><footer class="credits">角色画面：<a href="https://luoxiaohei-movie.com/2nd/character/" rel="noopener noreferrer" target="_blank">《罗小黑战记》片方</a> · <a href="https://wallpapers.com/frozen-png?p=2" rel="noopener noreferrer" target="_blank">艾莎图源</a></footer></main>
+<canvas id="fireworks" aria-hidden="true"></canvas><div id="wish-overlay" class="wish-overlay" role="status" aria-live="polite" hidden><strong class="gold-wish">祝暖暖生日快乐</strong></div><div class="actions"><div id="dialogue" aria-live="polite" role="status"></div><button id="blow" type="button">打开星空礼物</button><div id="note" class="note" hidden tabindex="-1" role="status"><p>不管长到几岁，开心的事想讲给爸爸听，<br>委屈的时候也随时可以找我。<br>愿你新的一岁，有喜欢做的事，有一起大笑的朋友。</p><button id="again" class="replay" type="button">再许一次愿</button></div><button id="voice" type="button" class="replay" aria-pressed="false">开启角色朗读</button></div><footer class="credits">角色画面：<a href="https://luoxiaohei-movie.com/2nd/character/" rel="noopener noreferrer" target="_blank">《罗小黑战记》片方</a> · <a href="https://wallpapers.com/frozen-png?p=2" rel="noopener noreferrer" target="_blank">艾莎图源</a></footer></main>
 <script>
 (()=>{
  const q=s=>document.querySelector(s), m=q('main'),dlg=q('#dialogue'),go=q('#blow'),note=q('#note'),art=q('.stage'),voice=q('#voice'),canvas=q('#fireworks'),sky=q('.sky'), reduce=matchMedia('(prefers-reduced-motion: reduce)'),engine=window.speechSynthesis;
  const line1='今天你最大！看，蛋糕上有只小小的我！我替你守着，一口都没偷吃。……奶油不算。';
  const line2='暖暖，愿你十三岁这一年，有好多让你偷偷笑起来的小事。现在，闭上眼睛，许一个只属于你的愿望吧。';
- let step=0,speaking=false,frame=0;
+ const wish=q("#wish-overlay");
+ let step=0,speaking=false,frame=0,wishTimer=0;
  for(let i=0;i<68;i++){const p=document.createElement('i'),r=i%13===0?4:1+i%2;p.style.cssText='left:'+(i*153.13%100)+'%;top:'+(i*127.27%100)+'%;width:'+r+'px;height:'+r+'px;opacity:'+(.23+(i%7)*.09);sky.append(p)}
  function availableVoice(){return engine?.getVoices().find(v=>v.localService&&/^zh([-_]|$)/i.test(v.lang))}
  const say=(t,pitch)=>{if(!speaking)return;const v=availableVoice();if(!v)return;engine.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.pitch=pitch;u.rate=.94;engine.speak(u)};
@@ -205,10 +306,11 @@ main[data-step="2"] .elsa-cut,main[data-step="3"] .elsa-cut{animation:soft-greet
   [.22,.35,240,'#ffd497','paw'],[.76,.32,500,'#acecff','snow'],[.49,.22,800,'#ffc4de','heart'],
   [.18,.21,1580,'#ffe199','star'],[.77,.38,1960,'#ddb7ff','butterfly'],[.27,.35,2500,'#aef8d1','cat'],[.64,.21,2770,'#ffbc8d','peony'],
   [.76,.32,3330,'#a8dcff','snow'],[.23,.26,3760,'#ffbad6','heart'],[.78,.18,4190,'#b4f0dc','star'],
-  [.24,.42,4710,'#e1c2ff','peony'],[.76,.39,4840,'#f7b8c8','peony'],[.50,.23,5170,'#ffe2a1','thirteen']
+  [.24,.42,4710,'#e1c2ff','peony'],[.76,.39,4840,'#f7b8c8','peony'],[.50,.41,5170,'#ffe2a1','thirteen'],
+  [.50,.29,1120,'#c7f7ff','peony'],[.41,.47,2230,'#ffe3a0','star'],[.58,.50,2960,'#aef5d3','peony'],[.46,.36,3940,'#d9b9ff','butterfly']
  ];
  for(const args of show)burst(...args);
- const end=show[show.length-1][2]+2300;
+ const end=Math.max(...show.map(b=>b[2]))+2300;
  const origin=performance.now();
  function draw(ms){const t=ms-origin;ctx.clearRect(0,0,w,h);
  for(const b of bursts){const a=t-b.delay;if(a<0||a>2300)continue;const p=Math.min(a/820,1),e=1-Math.pow(1-p,3),fade=Math.max(0,1-Math.max(0,a-620)/1680);
@@ -220,12 +322,24 @@ main[data-step="2"] .elsa-cut,main[data-step="3"] .elsa-cut{animation:soft-greet
  }ctx.globalAlpha=1;if(t<end)frame=requestAnimationFrame(draw);else{ctx.clearRect(0,0,w,h);frame=0;onFinished()}}
  frame=requestAnimationFrame(draw)
  }
+ function hideWish(){
+  if(wish.hidden)return;
+  wish.hidden=true;clearTimeout(wishTimer);wishTimer=0;
+  note.hidden=false;note.focus({preventScroll:true});
+  note.scrollIntoView({block:'nearest',behavior:reduce.matches?'instant':'smooth'});
+ }
+ function showWish(){
+  wish.hidden=false;
+  say('祝暖暖十三岁生日快乐！愿你新的一岁，有喜欢做的事，有一起大笑的朋友。',.99);
+  wishTimer=setTimeout(hideWish,reduce.matches?3300:3900);
+ }
+ wish.addEventListener('animationend',e=>{if(e.target===wish&&e.animationName==='wish-reveal')hideWish()});
  go.addEventListener('click',()=>{
   if(step===0){step=1;lines('罗小黑',line1);say(line1,1.17);go.textContent='看看艾莎的礼物'}
   else if(step===1){step=2;lines('艾莎',line2);say(line2,.99);go.textContent='许好愿了 · 吹蜡烛'}
-  else if(step===2){step=3;engine?.cancel();art.classList.add('blown');dlg.replaceChildren();go.hidden=true;fireworks(()=>{note.hidden=false;say('祝暖暖十三岁生日快乐！愿你新的一岁，有喜欢做的事，有一起大笑的朋友。',.99);note.focus({preventScroll:true});note.scrollIntoView({block:'nearest',behavior:reduce.matches?'instant':'smooth'})})}
+  else if(step===2){step=3;engine?.cancel();art.classList.add('blown');dlg.replaceChildren();go.hidden=true;fireworks(showWish)}
   m.dataset.step=String(step)
  });
- q('#again').addEventListener('click',()=>{cancelAnimationFrame(frame);engine?.cancel();canvas.width=0;step=0;m.dataset.step='0';art.classList.remove('blown');note.hidden=true;dlg.replaceChildren();go.textContent='打开星空礼物';go.hidden=false;go.focus({preventScroll:true})})
+ q('#again').addEventListener('click',()=>{cancelAnimationFrame(frame);clearTimeout(wishTimer);wish.hidden=true;engine?.cancel();canvas.width=0;step=0;m.dataset.step='0';art.classList.remove('blown');note.hidden=true;dlg.replaceChildren();go.textContent='打开星空礼物';go.hidden=false;go.focus({preventScroll:true})})
 })();
 </script></body></html>
