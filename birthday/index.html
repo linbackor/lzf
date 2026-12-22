@@ -98,6 +98,36 @@ main[data-step="2"] .elsa-cut,main[data-step="3"] .elsa-cut{animation:soft-greet
 @keyframes wish-reveal{0%{opacity:0}12%,75%{opacity:1}100%{opacity:0}}
 @media(max-width:370px){.gold-wish{font-size:clamp(1.85rem,10.1vw,2.55rem);letter-spacing:.015em}}
 @media(prefers-reduced-motion:reduce){.wish-overlay,.gold-wish{animation:none!important}}
+/* birthday-motion-1222: in-place character choreography */
+.actor{isolation:isolate}
+.actor .cut-fg{transform-origin:50% 90%}
+main[data-step="1"] .xiaohei-cut,main[data-step="1"] .wuxian-cut,
+main[data-step="2"] .elsa-cut,main[data-step="3"] .xiaohei-cut,main[data-step="3"] .wuxian-cut,main[data-step="3"] .elsa-cut{animation:none}
+main[data-step="1"] .xiaohei-cut .cut-fg{animation:hei-bound 1.35s cubic-bezier(.23,.61,.32,1) both}
+main[data-step="1"] .wuxian-cut .cut-fg{animation:wuxian-drift 1.55s .17s cubic-bezier(.21,.61,.31,1) both}
+main[data-step="2"] .elsa-cut .cut-fg{animation:elsa-turn 1.62s cubic-bezier(.18,.72,.30,1) both}
+main[data-step="3"] .xiaohei-cut .cut-fg{animation:hei-bounce .83s .15s ease-in-out both}
+main[data-step="3"] .wuxian-cut .cut-fg{animation:wuxian-nod 1.12s .22s ease-in-out both}
+main[data-step="3"] .elsa-cut .cut-fg{animation:elsa-curtsy 1.18s .32s ease-in-out both}
+@keyframes hei-bound{0%{opacity:0;transform:translate(-26%,9%) rotate(-13deg) scale(.83)}22%{opacity:1}40%{transform:translate(-9%,-23%) rotate(8deg) scale(1.04)}62%{transform:translate(0,2%) rotate(-4deg) scale(1.06,.92)}79%{transform:translate(0,-6%) rotate(4deg)}100%{transform:none}}
+@keyframes wuxian-drift{0%{opacity:0;transform:translate(-24%,-10%) rotate(-9deg) scale(.91)}28%{opacity:1}62%{transform:translate(0,-5%) rotate(4deg)}84%{transform:rotate(-2deg)}100%{transform:none}}
+@keyframes elsa-turn{0%{opacity:0;transform:translate(20%,-7%) rotate(-9deg) scale(.87)}32%{opacity:1}57%{transform:translate(-4%,-7%) rotate(7deg) scale(1.04)}82%{transform:rotate(-3deg)}100%{transform:none}}
+@keyframes hei-bounce{29%{transform:translateY(-17%) rotate(-8deg)}56%{transform:scale(1.04,.95)}74%{transform:translateY(-5%) rotate(3deg)}}
+@keyframes wuxian-nod{45%{transform:translateY(2%) rotate(6deg)}73%{transform:translateY(-2%) rotate(-2deg)}}
+@keyframes elsa-curtsy{44%{transform:translateY(4%) rotate(-5deg) scale(.98)}76%{transform:translateY(-2%) rotate(3deg)}}
+.actor::after{pointer-events:none}
+.xiaohei-cut::after,.wuxian-cut::after,.elsa-cut::after{content:"";position:absolute;inset:5% -4% 12%;z-index:1;opacity:0;background-repeat:no-repeat}
+.xiaohei-cut::after{background-image:radial-gradient(circle,#edffb1 0 1px,#9efaaf 2px,transparent 5px),radial-gradient(circle,#fff4bf 1px,#b1ffa6 2px,transparent 4px),radial-gradient(circle,#fffdec 0 1px,#a9ffab 2px,transparent 4px);background-position:12% 72%,28% 84%,80% 58%;background-size:14px 14px}
+.wuxian-cut::after{inset:16% -1% 15%;border:2px solid transparent;border-right-color:#b1deff;border-bottom-color:#b1deffc9;border-radius:50%;filter:drop-shadow(0 0 6px #87bbff)}
+.elsa-cut::after{content:"❄";color:#d7fcff;font-size:clamp(1.14rem,2.9vw,2.35rem);text-align:right;inset:8% 2% 24%;text-shadow:0 0 7px #91defb, -1.08em .52em 0 #bcedff, .40em 1.07em 0 #e1fcff}
+main[data-step="1"] .xiaohei-cut::after{animation:hei-sparks 1.35s .38s both}
+main[data-step="1"] .wuxian-cut::after{animation:light-orbit 1.55s .27s both}
+main[data-step="2"] .elsa-cut::after{animation:snow-spell 1.75s .37s both}
+@keyframes hei-sparks{0%,100%{opacity:0}39%{opacity:1;transform:translateY(-6%) scale(1.19)}100%{transform:translateY(-21%) scale(1.4)}}
+@keyframes light-orbit{0%{opacity:0;transform:rotate(-40deg) scale(.49,.34)}40%{opacity:.9}100%{opacity:0;transform:rotate(23deg) scale(1.09,.69)}}
+@keyframes snow-spell{0%{opacity:0;transform:translate(-16%,15%) scale(.6)}30%{opacity:1}100%{opacity:0;transform:translate(6%,-25%) rotate(14deg) scale(1.16)}}
+@media(prefers-reduced-motion:reduce){.actor::after{display:none}}
+
 </style>
 <!-- Embedded text subset: LXGW WenKai TC. Font license follows.
 Copyright 2024 The LXGW WenKai Project Authors (https://github.com/lxgw/LxgwWenkaiTC)
