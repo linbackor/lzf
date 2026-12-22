@@ -128,6 +128,28 @@ main[data-step="2"] .elsa-cut::after{animation:snow-spell 1.75s .37s both}
 @keyframes snow-spell{0%{opacity:0;transform:translate(-16%,15%) scale(.6)}30%{opacity:1}100%{opacity:0;transform:translate(6%,-25%) rotate(14deg) scale(1.16)}}
 @media(prefers-reduced-motion:reduce){.actor::after{display:none}}
 
+/* articulated-1222: body stays planted; shoulder, elbow and hand are separate */
+.actor .pose-rig{display:inline-grid;position:relative;vertical-align:bottom;max-width:100%;overflow:visible;line-height:0}
+.actor .pose-rig>.cut-fg{grid-area:1/1;margin:0}
+.actor .pose-rig>.pose-layer,.actor .pose-rig .pose-layer>.pose-ink,.actor .pose-layer .pose-layer{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;overflow:visible;pointer-events:none}
+.actor .pose-rig>*,.actor .pose-rig .pose-ink{animation:none!important}
+.actor .pose-rig .pose-layer{animation:var(--act,none) var(--duration,1.7s) ease-in-out both!important;transform-origin:var(--joint)}
+.actor .pose-ink{display:block;clip-path:var(--cut);object-fit:fill}
+main[data-step="1"] .xiaohei-cut .pose-upper{--act:hei-wave}
+main[data-step="1"] .xiaohei-cut .pose-fore{--act:hei-wrist}
+main[data-step="1"] .wuxian-cut .pose-upper{--act:wuxian-greet;--duration:1.85s}
+main[data-step="2"] .elsa-cut .pose-upper{--act:elsa-spell;--duration:2s}
+main[data-step="2"] .elsa-cut .pose-fore{--act:elsa-flick;--duration:2s}
+main[data-step="3"] .xiaohei-cut .pose-upper{--act:hei-wave}
+main[data-step="3"] .wuxian-cut .pose-upper{--act:wuxian-greet}
+main[data-step="3"] .elsa-cut .pose-upper{--act:elsa-spell}
+@keyframes hei-wave{0%,100%{transform:rotate(0)}34%{transform:rotate(62deg)}60%{transform:rotate(54deg)}75%{transform:rotate(65deg)}}
+@keyframes hei-wrist{0%,100%{transform:rotate(0)}37%{transform:rotate(38deg)}50%{transform:rotate(16deg)}67%{transform:rotate(45deg)}}
+@keyframes wuxian-greet{0%,100%{transform:rotate(0)}47%,63%{transform:rotate(-47deg)}}
+@keyframes elsa-spell{0%,100%{transform:rotate(0)}53%,67%{transform:rotate(53deg)}}
+@keyframes elsa-flick{0%,100%{transform:rotate(0)}54%{transform:rotate(24deg)}73%{transform:rotate(-8deg)}}
+@media(prefers-reduced-motion:reduce){.actor .pose-rig .pose-layer{display:none;animation:none!important}.actor .pose-rig>.cut-fg{clip-path:none!important}}
+
 </style>
 <!-- Embedded text subset: LXGW WenKai TC. Font license follows.
 Copyright 2024 The LXGW WenKai Project Authors (https://github.com/lxgw/LxgwWenkaiTC)
@@ -279,6 +301,31 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <script>
 (()=>{
  const q=s=>document.querySelector(s), m=q('main'),dlg=q('#dialogue'),go=q('#blow'),note=q('#note'),art=q('.stage'),voice=q('#voice'),canvas=q('#fireworks'),sky=q('.sky'), reduce=matchMedia('(prefers-reduced-motion: reduce)'),engine=window.speechSynthesis;
+ // The original art is kept as the quiet pose. Joint layers reuse the same artwork.
+ function attachPose(selector,rect,shoulder,arm,elbow,fore){
+  const original=q(selector+' .cut-fg'), rig=document.createElement('span');
+  rig.className='pose-rig'; original.replaceWith(rig);rig.append(original);
+  const [x,y,w,h]=rect;
+  const pct=([px,py])=>((px-x)/w*100).toFixed(3)+'% '+((py-y)/h*100).toFixed(3)+'%';
+  const poly=(points)=>points.map(pct).join(',');
+  const hole=(points)=>'polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,'+poly([...points,points[0]])+',0 0)';
+  original.style.clipPath=hole(arm);
+  function layer(parent, name, joint, clip){
+   const box=document.createElement('span'), ink=original.cloneNode(true);
+   box.className='pose-layer pose-'+name;box.setAttribute('aria-hidden','true');box.style.setProperty('--joint',pct(joint));
+   ink.removeAttribute('role');ink.removeAttribute('aria-label');ink.removeAttribute('alt');ink.removeAttribute('style');ink.setAttribute('class','pose-ink');ink.style.setProperty('--cut',clip);
+   box.append(ink);parent.append(box);return box;
+  }
+  const upper=layer(rig,'upper',shoulder,'polygon('+poly(arm)+')');
+  if(fore) {
+   const foreLayer=layer(upper,'fore',elbow,'polygon('+poly(fore)+')');
+   // Remove the original forearm from the upper layer while its child pivots.
+   upper.firstElementChild.style.setProperty('--cut','polygon(evenodd,'+poly([...arm,arm[0],...fore,fore[0],arm[0]])+')');
+  }
+ }
+ attachPose('.wuxian-cut',[46.25,25,450,680],[335,174],[[316,147],[349,155],[367,188],[407,302],[412,337],[380,350],[371,394],[338,402],[330,368],[335,311],[327,259],[325,202]]);
+ attachPose('.xiaohei-cut',[517.5,25,450,680],[691,280],[[692,264],[705,280],[699,326],[692,369],[690,423],[688,453],[655,457],[645,415],[646,371],[657,329],[673,284]],[673,375],[[645,373],[692,373],[692,423],[688,453],[655,457],[645,415]]);
+ attachPose('.elsa-cut',[988.75,25,450,680],[1136,219],[[1134,196],[1155,201],[1157,226],[1144,256],[1129,293],[1107,321],[1079,344],[1062,368],[1010,375],[1007,333],[1054,333],[1089,304],[1108,276],[1115,236]],[1118,301],[[1097,293],[1127,304],[1107,321],[1079,344],[1062,368],[1010,375],[1007,333],[1054,333],[1089,304]]);
  const line1='今天你最大！看，蛋糕上有只小小的我！我替你守着，一口都没偷吃。……奶油不算。';
  const line2='暖暖，愿你十三岁这一年，有好多让你偷偷笑起来的小事。现在，闭上眼睛，许一个只属于你的愿望吧。';
  const wish=q("#wish-overlay");
